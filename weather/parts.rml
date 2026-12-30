@@ -1,0 +1,462 @@
+<Rive version="1" kind="fragment">
+    <!-- Particle silhouettes. Geometry from the original RAINY and SNOW rigs. -->
+    <Artboard isComponent="true" width="160" height="100" x="0" y="2000" styleId="5:801" name="Weather Sprites" id="5:800">
+        <LayoutComponentStyle name="Sprites Style" id="5:801"/>
+        <Shape x="40" y="50" scaleX="0.5" scaleY="0.5" name="Drop Shape" id="0:4562">
+            <PointsPath isClosed="true" isClockwise="false" y="-44" exportName="true" name="DropSprite" id="0:4563">
+<CubicAsymmetricVertex rotation="-1.9067639" inDistance="13.95452" outDistance="18.497849" x="19.739645" y="40.546295" id="0:4564"/>
+<StraightVertex x="2.2439635e-06" y="-1.0308067e-05" id="0:4565"/>
+<CubicAsymmetricVertex rotation="1.8928561" inDistance="18.727518" outDistance="13.230703" x="-17.274456" y="38.945793" id="0:4566"/>
+<StraightVertex radius="5" x="-22.430267" y="67.221489" id="0:4567"/>
+<CubicMirroredVertex distance="19.739643" x="2.2439635e-06" y="88.561661" id="0:4568"/>
+<StraightVertex radius="5" x="23.47418" y="67.221489" id="0:4569"/>
+            </PointsPath>
+            <Fill name="Fill" id="0:4570"><SolidColor colorValue="FF4C9FEA" name="Color" id="0:4571"/></Fill>
+        </Shape>
+        <Shape x="110" y="50" scaleX="2" scaleY="2" name="Flake Shape" id="0:4572">
+            <PointsPath isClosed="true" isClockwise="false" exportName="true" name="FlakeSprite" id="0:4573">
+<CubicDetachedVertex outRotation="-1.5707964" outDistance="0.55228001" x="1" y="-10" id="0:4574"/>
+<CubicDetachedVertex inDistance="0.55229998" outRotation="3.1415927" outDistance="0.55229998" y="-11" id="0:4575"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55228001" x="-1" y="-10" id="0:4576"/>
+<StraightVertex x="-1" y="-9.4142103" id="0:4577"/>
+<CubicDetachedVertex outRotation="-2.356169" outDistance="0.55226451" x="-1.2929" y="-9.7071104" id="0:4578"/>
+<CubicDetachedVertex inRotation="-0.78538537" inDistance="0.55228573" outRotation="2.3561816" outDistance="0.55228573" x="-2.7071099" y="-9.7071104" id="0:4579"/>
+<CubicDetachedVertex inRotation="-2.3561816" inDistance="0.55228573" x="-2.7071099" y="-8.2928896" id="0:4580"/>
+<StraightVertex x="-1" y="-6.5857902" id="0:4581"/>
+<StraightVertex x="-1" y="-2.4142101" id="0:4582"/>
+<StraightVertex x="-3.94977" y="-5.3639798" id="0:4583"/>
+<CubicDetachedVertex outRotation="-1.5707964" outDistance="0.55228001" x="-3.94977" y="-7.77808" id="0:4584"/>
+<CubicDetachedVertex inDistance="0.55229002" outRotation="3.1415927" outDistance="0.55228001" x="-4.94977" y="-8.77808" id="0:4585"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55228001" x="-5.94977" y="-7.77808" id="0:4586"/>
+<StraightVertex x="-5.94977" y="-7.3639798" id="0:4587"/>
+<CubicDetachedVertex outRotation="-2.3561816" outDistance="0.55228573" x="-6.3639398" y="-7.7781501" id="0:4588"/>
+<CubicDetachedVertex inRotation="-0.78541094" inDistance="0.55228573" outRotation="2.3562074" outDistance="0.55228573" x="-7.7781501" y="-7.7781501" id="0:4589"/>
+<CubicDetachedVertex inRotation="-2.3562074" inDistance="0.55228573" x="-7.7781501" y="-6.3639398" id="0:4590"/>
+<StraightVertex x="-7.3639202" y="-5.9497099" id="0:4591"/>
+<CubicDetachedVertex outRotation="3.1415927" outDistance="0.55228001" x="-7.7782001" y="-5.9497099" id="0:4592"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55228001" outRotation="1.5707964" outDistance="0.55229002" x="-8.7782001" y="-4.9497099" id="0:4593"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55228001" x="-7.7782001" y="-3.9497099" id="0:4594"/>
+<StraightVertex x="-5.3639202" y="-3.9497099" id="0:4595"/>
+<StraightVertex x="-2.4142101" y="-1" id="0:4596"/>
+<StraightVertex x="-6.5857902" y="-1" id="0:4597"/>
+<CubicDetachedVertex outRotation="-2.3562074" outDistance="0.55228573" x="-8.2928896" y="-2.7071099" id="0:4598"/>
+<CubicDetachedVertex inRotation="-0.78538537" inDistance="0.55228573" outRotation="2.3561816" outDistance="0.55228573" x="-9.7071104" y="-2.7071099" id="0:4599"/>
+<CubicDetachedVertex inRotation="-2.35622" inDistance="0.55226451" x="-9.7071104" y="-1.2929" id="0:4600"/>
+<StraightVertex x="-9.4142103" y="-1" id="0:4601"/>
+<CubicDetachedVertex outRotation="3.1415927" outDistance="0.55228001" x="-10" y="-1" id="0:4602"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55229998" outRotation="1.5707964" outDistance="0.55229998" x="-11" y="-1.7763568e-15" id="0:4603"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55228001" x="-10" y="1" id="0:4604"/>
+<StraightVertex x="-9.4142103" y="1" id="0:4605"/>
+<CubicDetachedVertex outRotation="2.35622" outDistance="0.55226451" x="-9.7071104" y="1.2929" id="0:4606"/>
+<CubicDetachedVertex inRotation="-2.35622" inDistance="0.55226451" outRotation="0.78535974" outDistance="0.5522716" x="-9.7071104" y="2.7070999" id="0:4607"/>
+<CubicDetachedVertex inRotation="2.3562329" inDistance="0.5522716" x="-8.2928896" y="2.7070999" id="0:4608"/>
+<StraightVertex x="-6.5857902" y="1" id="0:4609"/>
+<StraightVertex x="-2.4142101" y="1" id="0:4610"/>
+<StraightVertex x="-5.3639202" y="3.9497001" id="0:4611"/>
+<CubicDetachedVertex outRotation="3.1415927" outDistance="0.55228001" x="-7.7782001" y="3.9497001" id="0:4612"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55229998" outRotation="1.5707964" outDistance="0.55229998" x="-8.7782001" y="4.9496999" id="0:4613"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55228001" x="-7.7782001" y="5.9496999" id="0:4614"/>
+<StraightVertex x="-7.3639202" y="5.9496999" id="0:4615"/>
+<CubicDetachedVertex outRotation="2.35622" outDistance="0.55226451" x="-7.7782001" y="6.3639998" id="0:4616"/>
+<CubicDetachedVertex inRotation="-2.35622" inDistance="0.55226451" outRotation="0.78535974" outDistance="0.5522716" x="-7.7782001" y="7.7782001" id="0:4617"/>
+<CubicDetachedVertex inRotation="2.3562329" inDistance="0.5522716" x="-6.3639798" y="7.7782001" id="0:4618"/>
+<StraightVertex x="-5.94977" y="7.3639998" id="0:4619"/>
+<CubicDetachedVertex outRotation="1.5707964" outDistance="0.55229998" x="-5.94977" y="7.7781" id="0:4620"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55228001" outDistance="0.55229002" x="-4.94977" y="8.7781" id="0:4621"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229998" x="-3.94977" y="7.7781" id="0:4622"/>
+<StraightVertex x="-3.94977" y="5.3639998" id="0:4623"/>
+<StraightVertex x="-1" y="2.4142001" id="0:4624"/>
+<StraightVertex x="-1" y="6.5858002" id="0:4625"/>
+<CubicDetachedVertex outRotation="2.35622" outDistance="0.55226451" x="-2.7071099" y="8.2929001" id="0:4626"/>
+<CubicDetachedVertex inRotation="-2.35622" inDistance="0.55226451" outRotation="0.78535974" outDistance="0.5522716" x="-2.7071099" y="9.7070999" id="0:4627"/>
+<CubicDetachedVertex inRotation="2.3561945" inDistance="0.55225039" x="-1.2929" y="9.7070999" id="0:4628"/>
+<StraightVertex x="-1" y="9.4141998" id="0:4629"/>
+<CubicDetachedVertex outRotation="1.5707964" outDistance="0.55229998" x="-1" y="10" id="0:4630"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55229998" outDistance="0.55229998" y="11" id="0:4631"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229998" x="1" y="10" id="0:4632"/>
+<StraightVertex x="1" y="9.4141998" id="0:4633"/>
+<CubicDetachedVertex outRotation="0.78539819" outDistance="0.55225039" x="1.2929" y="9.7070999" id="0:4634"/>
+<CubicDetachedVertex inRotation="2.3561945" inDistance="0.55225039" outRotation="-0.78539819" outDistance="0.55225039" x="2.7070999" y="9.7070999" id="0:4635"/>
+<CubicDetachedVertex inRotation="0.78539819" inDistance="0.55225039" x="2.7070999" y="8.2929001" id="0:4636"/>
+<StraightVertex x="1" y="6.5858002" id="0:4637"/>
+<StraightVertex x="1" y="2.4142001" id="0:4638"/>
+<StraightVertex x="3.9498" y="5.3639998" id="0:4639"/>
+<CubicDetachedVertex outRotation="1.5707964" outDistance="0.55229998" x="3.9498" y="7.7781" id="0:4640"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="0.55229998" outDistance="0.55229998" x="4.9498" y="8.7781" id="0:4641"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229998" x="5.9498" y="7.7781" id="0:4642"/>
+<StraightVertex x="5.9498" y="7.3639998" id="0:4643"/>
+<CubicDetachedVertex outRotation="0.78539819" outDistance="0.55225039" x="6.3639998" y="7.7782001" id="0:4644"/>
+<CubicDetachedVertex inRotation="2.3561945" inDistance="0.55225039" outRotation="-0.78539819" outDistance="0.55225039" x="7.7782001" y="7.7782001" id="0:4645"/>
+<CubicDetachedVertex inRotation="0.78539819" inDistance="0.55225039" x="7.7782001" y="6.3639998" id="0:4646"/>
+<StraightVertex x="7.3639002" y="5.9496999" id="0:4647"/>
+<CubicDetachedVertex outDistance="0.55229998" x="7.7782001" y="5.9496999" id="0:4648"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229998" outRotation="-1.5707964" outDistance="0.55229998" x="8.7782001" y="4.9496999" id="0:4649"/>
+<CubicDetachedVertex inDistance="0.55229998" x="7.7782001" y="3.9497001" id="0:4650"/>
+<StraightVertex x="5.3639002" y="3.9497001" id="0:4651"/>
+<StraightVertex x="2.4142001" y="1" id="0:4652"/>
+<StraightVertex x="6.5858002" y="1" id="0:4653"/>
+<CubicDetachedVertex outRotation="0.78539819" outDistance="0.55225039" x="8.2929001" y="2.7070999" id="0:4654"/>
+<CubicDetachedVertex inRotation="2.3561945" inDistance="0.55225039" outRotation="-0.78539819" outDistance="0.55225039" x="9.7070999" y="2.7070999" id="0:4655"/>
+<CubicDetachedVertex inRotation="0.78539819" inDistance="0.55225039" x="9.7070999" y="1.2929" id="0:4656"/>
+<StraightVertex x="9.4141998" y="1" id="0:4657"/>
+<CubicDetachedVertex outDistance="0.55229998" x="10" y="1" id="0:4658"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229998" outRotation="-1.5707964" outDistance="0.55229998" x="11" id="0:4659"/>
+<CubicDetachedVertex inDistance="0.55229998" x="10" y="-1" id="0:4660"/>
+<StraightVertex x="9.4141998" y="-1" id="0:4661"/>
+<CubicDetachedVertex outRotation="-0.78539819" outDistance="0.55225039" x="9.7070999" y="-1.2929" id="0:4662"/>
+<CubicDetachedVertex inRotation="0.78543657" inDistance="0.5522716" outRotation="-2.356169" outDistance="0.55226451" x="9.7070999" y="-2.7071099" id="0:4663"/>
+<CubicDetachedVertex inRotation="-0.78542376" inDistance="0.55226451" x="8.2929001" y="-2.7071099" id="0:4664"/>
+<StraightVertex x="6.5858002" y="-1" id="0:4665"/>
+<StraightVertex x="2.4142001" y="-1" id="0:4666"/>
+<StraightVertex x="5.3639002" y="-3.9497099" id="0:4667"/>
+<CubicDetachedVertex outDistance="0.55229998" x="7.7782001" y="-3.9497099" id="0:4668"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="0.55229002" outRotation="-1.5707964" outDistance="0.55228001" x="8.7782001" y="-4.9497099" id="0:4669"/>
+<CubicDetachedVertex inDistance="0.55229998" x="7.7782001" y="-5.9497099" id="0:4670"/>
+<StraightVertex x="7.3639002" y="-5.9497099" id="0:4671"/>
+<CubicDetachedVertex outRotation="-0.78542376" outDistance="0.55226451" x="7.7782001" y="-6.3639398" id="0:4672"/>
+<CubicDetachedVertex inRotation="0.78542376" inDistance="0.55226451" outRotation="-2.3562841" outDistance="0.5523423" x="7.7782001" y="-7.7781501" id="0:4673"/>
+<CubicDetachedVertex inRotation="-0.78530854" inDistance="0.5523423" x="6.3639002" y="-7.7781501" id="0:4674"/>
+<StraightVertex x="5.9498" y="-7.3639798" id="0:4675"/>
+<CubicDetachedVertex outRotation="-1.5707964" outDistance="0.55228001" x="5.9498" y="-7.77808" id="0:4676"/>
+<CubicDetachedVertex inDistance="0.55229998" outRotation="3.1415927" outDistance="0.55229998" x="4.9498" y="-8.77808" id="0:4677"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="0.55228001" x="3.9498" y="-7.77808" id="0:4678"/>
+<StraightVertex x="3.9498" y="-5.3639798" id="0:4679"/>
+<StraightVertex x="1" y="-2.4142101" id="0:4680"/>
+<StraightVertex x="1" y="-6.5857902" id="0:4681"/>
+<CubicDetachedVertex outRotation="-0.78543657" outDistance="0.5522716" x="2.7070999" y="-8.2928896" id="0:4682"/>
+<CubicDetachedVertex inRotation="0.78543657" inDistance="0.5522716" outRotation="-2.356169" outDistance="0.55226451" x="2.7070999" y="-9.7071104" id="0:4683"/>
+<CubicDetachedVertex inRotation="-0.78542376" inDistance="0.55226451" x="1.2929" y="-9.7071104" id="0:4684"/>
+<StraightVertex x="1" y="-9.4142103" id="0:4685"/>
+            </PointsPath>
+            <Fill name="Fill" id="0:4686"><SolidColor colorValue="FF7DB6EE" name="Color" id="0:4687"/></Fill>
+        </Shape>
+    </Artboard>
+    <ComponentAsset artboardId="5:800" exportFlags="1" name="Weather Sprites" id="0:4688"/>
+
+    <!-- Soft ambient light the glass sits on. Feathered, so it reads as already blurred. -->
+    <Artboard isComponent="true" clip="true" defaultStateMachineId="5:812" viewModelId="5:100" viewModelInstanceId="5:101" width="1000" height="1000" x="2300" y="2700" styleId="5:811" name="Weather Ambient" id="5:810">
+        <LayoutComponentStyle name="Ambient Style" id="5:811"/>
+        <Shape x="760" y="230" name="Light Warm" id="5:815">
+            <Ellipse width="720" height="560" name="Path" id="0:4689"/>
+            <Fill fillRule="clockwise" name="Fill" id="0:4690"><SolidColor colorValue="FFF3E29B" name="Color" id="0:4691"><DataBindContext sourcePathIds="5:100-5:180-5:257" propertyKey="37" id="0:4692"/></SolidColor><Feather strength="220" name="Feather" id="0:4693"/></Fill>
+        </Shape>
+        <Shape x="380" y="180" name="Light Mid" id="5:816">
+            <Ellipse width="520" height="380" name="Path" id="0:4694"/>
+            <Fill fillRule="clockwise" name="Fill" id="0:4695"><SolidColor colorValue="FFF1CDB4" name="Color" id="0:4696"><DataBindContext sourcePathIds="5:100-5:180-5:258" propertyKey="37" id="0:4697"/></SolidColor><Feather strength="200" name="Feather" id="0:4698"/></Fill>
+        </Shape>
+        <Shape x="260" y="860" name="Light Cool" id="5:817">
+            <Ellipse width="900" height="520" name="Path" id="0:4699"/>
+            <Fill fillRule="clockwise" name="Fill" id="0:4700"><SolidColor colorValue="FFBAD6EC" name="Color" id="0:4701"><DataBindContext sourcePathIds="5:100-5:180-5:259" propertyKey="37" id="0:4702"/></SolidColor><Feather strength="240" name="Feather" id="0:4703"/></Fill>
+        </Shape>
+        <Shape x="500" y="500" name="Base" id="0:4704">
+            <Rectangle width="1000" height="1000" name="Path" id="0:4705"/>
+            <Fill name="Fill" id="0:4706"><SolidColor colorValue="FFE4E5EA" name="Color" id="0:4707"><DataBindContext sourcePathIds="5:100-5:180-5:256" propertyKey="37" id="0:4708"/></SolidColor></Fill>
+        </Shape>
+        <StateMachine name="State Machine 1" id="5:812">
+            <StateMachineLayer name="Drift" id="0:4709"><AnyState x="400" y="-120" id="0:4710"/><ExitState x="560" y="-120" id="0:4711"/><EntryState x="0" y="0" id="0:4712"><StateTransition stateToId="5:813" id="0:4713"/></EntryState><AnimationState animationId="5:814" x="200" y="0" id="5:813"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1200" loopValue="pingPong" name="Ambient Drift" id="5:814">
+            <KeyedObject objectId="5:815" id="0:4714">
+                <KeyedProperty property="x" id="0:4715"><KeyFrameDouble value="760" frame="0" interpolationType="cubic" id="0:4716"><CubicEaseInterpolator id="0:4717"/></KeyFrameDouble><KeyFrameDouble value="640" frame="1200" id="0:4718"/></KeyedProperty>
+                <KeyedProperty property="y" id="0:4719"><KeyFrameDouble value="230" frame="0" interpolationType="cubic" id="0:4720"><CubicEaseInterpolator id="0:4721"/></KeyFrameDouble><KeyFrameDouble value="320" frame="1200" id="0:4722"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="5:817" id="0:4723">
+                <KeyedProperty property="x" id="0:4724"><KeyFrameDouble value="260" frame="0" interpolationType="cubic" id="0:4725"><CubicEaseInterpolator id="0:4726"/></KeyFrameDouble><KeyFrameDouble value="400" frame="1200" id="0:4727"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="5:810" name="Weather Ambient" id="0:4728"/>
+
+    <!-- The weather itself: one scene whose layers are driven by fx, never swapped. -->
+    <Artboard isComponent="true" clip="false" defaultStateMachineId="5:602" viewModelId="5:100" viewModelInstanceId="5:101" width="400" height="357" x="1400" y="2000" styleId="5:601" name="Weather Hero" id="5:600">
+        <LayoutComponentStyle name="Hero Style" id="5:601"/>
+        <Node x="186" y="208" name="Cloud Front" id="5:610">
+            <DataBindContext sourcePathIds="5:100-5:180-5:215" propertyKey="13" id="0:4729"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:216" propertyKey="14" id="0:4730"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:219" propertyKey="16" id="0:4731"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:219" propertyKey="17" id="0:4732"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:213" propertyKey="18" id="0:4733"/>
+            <Node scaleX="0.6" scaleY="0.6" name="Cloud Art" id="0:4734">
+                <Shape x="-70" y="-62" rotation="-0.25" name="Gloss" id="0:4735">
+                    <Ellipse width="190" height="70" name="Path" id="0:4736"/>
+                    <Fill fillRule="clockwise" name="Fill" id="0:4737"><SolidColor colorValue="8CFFFFFF" name="Color" id="0:4738"/><Feather strength="44" name="Feather" id="0:4739"/></Fill>
+                    <ClippingShape sourceId="5:612" name="In Cloud" id="0:4740"/>
+                </Shape>
+                <Shape x="128" y="-96" opacity="0" name="Sun Through Cloud" id="5:611">
+                    <DataBindContext sourcePathIds="5:100-5:180-5:244" propertyKey="18" id="0:4741"/>
+                    <Ellipse width="190" height="180" name="Path" id="0:4742"/>
+                    <Fill fillRule="clockwise" name="Fill" id="0:4743"><SolidColor colorValue="E6FFC24A" name="Color" id="0:4744"/><Feather strength="78" name="Feather" id="0:4745"/></Fill>
+                    <ClippingShape sourceId="5:612" name="In Cloud" id="0:4746"/>
+                </Shape>
+                <Shape name="Cloud" id="5:612">
+                    <PointsPath isClosed="true" isClockwise="false" name="Cloud Path" id="0:4747">
+<CubicDetachedVertex outDistance="43.563999" x="165.537" y="149.42999" id="0:4748"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="43.563999" outRotation="-1.5707964" outDistance="37.422001" x="244.416" y="70.550003" id="0:4749"/>
+<CubicDetachedVertex inRotation="0.22738574" inDistance="35.886761" outRotation="-1.5798259" outDistance="79.185226" x="183.384" y="-6.277" id="0:4750"/>
+<CubicDetachedVertex inDistance="79.349998" outRotation="3.1415927" outDistance="54.478001" x="38.919998" y="-149.42999" id="0:4751"/>
+<CubicDetachedVertex inRotation="-1.0657444" inDistance="50.877029" outRotation="-2.7332096" outDistance="8.1611385" x="-87.601997" y="-74.749001" id="0:4752"/>
+<CubicDetachedVertex inDistance="8.6789999" outRotation="3.1415927" outDistance="31.268" x="-112.027" y="-79.794998" id="0:4753"/>
+<CubicDetachedVertex inRotation="-1.4406648" inDistance="30.447439" outRotation="2.9458377" outDistance="41.479206" x="-173.052" y="-26.289" id="0:4754"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="43.055" outRotation="1.5707964" outDistance="48.995998" x="-244.416" y="60.715" id="0:4755"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="48.994999" outRotation="7.3281546e-05" outDistance="13.646" x="-155.703" y="149.429" id="0:4756"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="9.3500004" x="165.537" y="149.42999" id="0:4757"/>
+                    </PointsPath>
+                    <Fill fillRule="clockwise" name="Haze" id="0:4758"><SolidColor colorValue="59101828" name="Color" id="0:4759"/><Feather strength="40" offsetY="26" spaceValue="local" name="Feather" id="0:4760"/></Fill>
+                    <Fill name="Body" id="0:4761">
+                        <LinearGradient startX="-150" startY="-130" endX="80" endY="165" name="Gradient" id="0:4762">
+                            <GradientStop colorValue="FFFFFFFF" position="0" id="0:4763"><DataBindContext sourcePathIds="5:100-5:180-5:251" propertyKey="38" id="0:4764"/></GradientStop>
+                            <GradientStop colorValue="FFCBE5FC" position="0.5" id="0:4765"><DataBindContext sourcePathIds="5:100-5:180-5:252" propertyKey="38" id="0:4766"/></GradientStop>
+                            <GradientStop colorValue="FF86BDF3" position="1" id="0:4767"><DataBindContext sourcePathIds="5:100-5:180-5:253" propertyKey="38" id="0:4768"/></GradientStop>
+                        </LinearGradient>
+                    </Fill>
+                    <Fill fillRule="clockwise" name="Rim Light" id="0:4769"><SolidColor colorValue="E6FFFFFF" name="Color" id="0:4770"/><Feather strength="26" inner="true" offsetX="7" offsetY="12" spaceValue="local" name="Feather" id="0:4771"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="186" y="298" opacity="0" name="Lightning" id="5:620">
+            <DataBindContext sourcePathIds="5:100-5:180-5:215" propertyKey="13" id="0:4772"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:231" propertyKey="18" id="0:4773"/>
+            <Shape x="4" y="22" scaleX="0.62" scaleY="0.62" name="Bolt" id="0:4774">
+                <PointsPath isClosed="true" x="-60.5" y="-105.5" name="Bolt Path" id="0:4775">
+                    <StraightVertex x="33.807865" y="0" radius="6" id="0:4776"/>
+                    <StraightVertex x="92.081833" y="0" radius="6" id="0:4777"/>
+                    <StraightVertex x="69.767761" y="74.733078" id="0:4778"/>
+                    <StraightVertex x="125.88971" y="74.733078" radius="8" id="0:4779"/>
+                    <StraightVertex x="21.352324" y="211.2989" radius="5" id="0:4780"/>
+                    <StraightVertex x="44.411903" y="101.42347" id="0:4781"/>
+                    <StraightVertex x="1.7794092" y="101.42347" radius="8" id="0:4782"/>
+                </PointsPath>
+                <Fill fillRule="clockwise" name="Glow" id="0:4783"><SolidColor colorValue="CCFFC94D" name="Color" id="0:4784"/><Feather strength="46" name="Feather" id="0:4785"/></Fill>
+                <Fill name="Body" id="0:4786"><LinearGradient startX="0" startY="-105" endX="0" endY="105" name="Gradient" id="0:4787"><GradientStop colorValue="FFFFE98A" position="0" id="0:4788"/><GradientStop colorValue="FFFFB020" position="1" id="0:4789"/></LinearGradient></Fill>
+            </Shape>
+        </Node>
+        <Node x="278" y="158" scaleX="0.62" scaleY="0.62" opacity="0" name="Cloud Back" id="5:630">
+            <DataBindContext sourcePathIds="5:100-5:180-5:217" propertyKey="13" id="0:4790"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:218" propertyKey="14" id="0:4791"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:214" propertyKey="18" id="0:4792"/>
+            <Shape scaleX="-0.6" scaleY="0.6" name="Cloud" id="5:631">
+                <PointsPath isClosed="true" isClockwise="false" name="Cloud Path" id="0:4793">
+<CubicDetachedVertex outDistance="43.563999" x="165.537" y="149.42999" id="0:4794"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="43.563999" outRotation="-1.5707964" outDistance="37.422001" x="244.416" y="70.550003" id="0:4795"/>
+<CubicDetachedVertex inRotation="0.22738574" inDistance="35.886761" outRotation="-1.5798259" outDistance="79.185226" x="183.384" y="-6.277" id="0:4796"/>
+<CubicDetachedVertex inDistance="79.349998" outRotation="3.1415927" outDistance="54.478001" x="38.919998" y="-149.42999" id="0:4797"/>
+<CubicDetachedVertex inRotation="-1.0657444" inDistance="50.877029" outRotation="-2.7332096" outDistance="8.1611385" x="-87.601997" y="-74.749001" id="0:4798"/>
+<CubicDetachedVertex inDistance="8.6789999" outRotation="3.1415927" outDistance="31.268" x="-112.027" y="-79.794998" id="0:4799"/>
+<CubicDetachedVertex inRotation="-1.4406648" inDistance="30.447439" outRotation="2.9458377" outDistance="41.479206" x="-173.052" y="-26.289" id="0:4800"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="43.055" outRotation="1.5707964" outDistance="48.995998" x="-244.416" y="60.715" id="0:4801"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="48.994999" outRotation="7.3281546e-05" outDistance="13.646" x="-155.703" y="149.429" id="0:4802"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="9.3500004" x="165.537" y="149.42999" id="0:4803"/>
+                </PointsPath>
+                <Fill name="Body" id="0:4804">
+                    <LinearGradient startX="60" startY="-150" endX="-40" endY="170" name="Gradient" id="0:4805">
+                        <GradientStop colorValue="FFCBE5FC" position="0" id="0:4806"><DataBindContext sourcePathIds="5:100-5:180-5:252" propertyKey="38" id="0:4807"/></GradientStop>
+                        <GradientStop colorValue="FF86BDF3" position="1" id="0:4808"><DataBindContext sourcePathIds="5:100-5:180-5:253" propertyKey="38" id="0:4809"/></GradientStop>
+                    </LinearGradient>
+                </Fill>
+                <Fill fillRule="clockwise" name="Rim Light" id="0:4810"><SolidColor colorValue="8CFFFFFF" name="Color" id="0:4811"/><Feather strength="24" inner="true" offsetX="-6" offsetY="12" spaceValue="local" name="Feather" id="0:4812"/></Fill>
+            </Shape>
+        </Node>
+        <Node x="254" y="138" name="Sky Body" id="5:640">
+            <DataBindContext sourcePathIds="5:100-5:180-5:220" propertyKey="13" id="0:4813"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:221" propertyKey="14" id="0:4814"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:222" propertyKey="16" id="0:4815"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:222" propertyKey="17" id="0:4816"/>
+            <Node opacity="1" name="Sun" id="5:641">
+                <DataBindContext sourcePathIds="5:100-5:180-5:211" propertyKey="18" id="0:4817"/>
+                <Shape name="Sun Disc" id="0:4818">
+                    <Ellipse width="100" height="100" name="Path" id="0:4819"/>
+                    <Fill name="Body" id="0:4820"><RadialGradient startX="-18" startY="-22" endX="42" endY="50" name="Gradient" id="0:4821"><GradientStop colorValue="FFFFF3A6" position="0" id="0:4822"/><GradientStop colorValue="FFFFCB2E" position="0.45" id="0:4823"/><GradientStop colorValue="FFFF9D1C" position="1" id="0:4824"/></RadialGradient></Fill>
+                    <Fill fillRule="clockwise" name="Rim Light" id="0:4825"><SolidColor colorValue="B3FFFBE0" name="Color" id="0:4826"/><Feather strength="14" inner="true" offsetX="4" offsetY="6" spaceValue="local" name="Feather" id="0:4827"/></Fill>
+                </Shape>
+                <Node name="Rays Pulse" id="5:643">
+                    <DataBindContext sourcePathIds="5:100-5:180-5:243" propertyKey="16" id="0:4828"/>
+                    <DataBindContext sourcePathIds="5:100-5:180-5:243" propertyKey="17" id="0:4829"/>
+                    <Shape name="Sun Rays" id="5:642">
+                        <Rectangle width="9" height="20" y="-73" cornerRadiusTL="4.5" name="Ray" id="0:4830"/>
+                        <Rectangle width="9" height="20" y="73" cornerRadiusTL="4.5" name="Ray" id="0:4831"/>
+                        <Rectangle width="9" height="20" x="-73" rotation="1.5707964" cornerRadiusTL="4.5" name="Ray" id="0:4832"/>
+                        <Rectangle width="9" height="20" x="73" rotation="1.5707964" cornerRadiusTL="4.5" name="Ray" id="0:4833"/>
+                        <Rectangle width="9" height="20" x="51.6" y="-51.6" rotation="0.78539819" cornerRadiusTL="4.5" name="Ray" id="0:4834"/>
+                        <Rectangle width="9" height="20" x="-51.6" y="51.6" rotation="0.78539819" cornerRadiusTL="4.5" name="Ray" id="0:4835"/>
+                        <Rectangle width="9" height="20" x="-51.6" y="-51.6" rotation="2.3561945" cornerRadiusTL="4.5" name="Ray" id="0:4836"/>
+                        <Rectangle width="9" height="20" x="51.6" y="51.6" rotation="2.3561945" cornerRadiusTL="4.5" name="Ray" id="0:4837"/>
+                        <Fill name="Fill" id="0:4838"><RadialGradient startX="0" startY="0" endX="0" endY="84" name="Gradient" id="0:4839"><GradientStop colorValue="FFFFC833" position="0.74" id="0:4840"/><GradientStop colorValue="FFFF9A1F" position="1" id="0:4841"/></RadialGradient></Fill>
+                    </Shape>
+                </Node>
+                <Shape name="Sun Glow" id="0:4842">
+                    <Ellipse width="150" height="150" name="Path" id="0:4843"/>
+                    <Fill fillRule="clockwise" name="Fill" id="0:4844"><SolidColor colorValue="80FFB93B" name="Color" id="0:4845"/><Feather strength="70" name="Feather" id="0:4846"/></Fill>
+                </Shape>
+            </Node>
+            <Node opacity="0" name="Moon" id="5:645">
+                <DataBindContext sourcePathIds="5:100-5:180-5:212" propertyKey="18" id="0:4847"/>
+                <Shape name="Crescent" id="0:4848">
+                    <PointsPath isClosed="true" isClockwise="false" name="Path" id="0:4849">
+                        <CubicDetachedVertex x="-14.03" y="-47.99" outRotation="2.857" outDistance="23.98" inRotation="2.3562" inDistance="24.21" id="0:4850"/>
+                        <CubicDetachedVertex x="-49.78" y="4.7" inRotation="-1.6651" inDistance="23.98" outRotation="1.4765" outDistance="23.98" id="0:4851"/>
+                        <CubicDetachedVertex x="-4.7" y="49.78" inRotation="-3.0473" inDistance="23.98" outRotation="0.0942" outDistance="23.98" id="0:4852"/>
+                        <CubicDetachedVertex x="47.99" y="14.03" inRotation="1.8553" inDistance="23.98" outRotation="2.3562" outDistance="24.21" id="0:4853"/>
+                        <CubicDetachedVertex x="-14" y="14" inRotation="0.7854" inDistance="24.21" outRotation="-2.3562" outDistance="24.21" id="0:4854"/>
+                    </PointsPath>
+                    <Fill name="Body" id="0:4855"><LinearGradient startX="-40" startY="-30" endX="30" endY="50" name="Gradient" id="0:4856"><GradientStop colorValue="FFFFFFFF" position="0" id="0:4857"/><GradientStop colorValue="FFD5DEFF" position="0.6" id="0:4858"/><GradientStop colorValue="FFA9B8F5" position="1" id="0:4859"/></LinearGradient></Fill>
+                    <Fill fillRule="clockwise" name="Rim Light" id="0:4860"><SolidColor colorValue="CCFFFFFF" name="Color" id="0:4861"/><Feather strength="10" inner="true" offsetX="3" offsetY="3" spaceValue="local" name="Feather" id="0:4862"/></Fill>
+                </Shape>
+                <Shape name="Moon Glow" id="0:4863">
+                    <Ellipse width="130" height="130" name="Path" id="0:4864"/>
+                    <Fill fillRule="clockwise" name="Fill" id="0:4865"><SolidColor colorValue="668FA4FF" name="Color" id="0:4866"/><Feather strength="80" name="Feather" id="0:4867"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Shape x="200" y="205" opacity="0.6" name="Atmosphere" id="5:650">
+            <DataBindContext sourcePathIds="5:100-5:180-5:298" propertyKey="13" id="0:4868"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:299" propertyKey="14" id="0:4869"/>
+            <DataBindContext sourcePathIds="5:100-5:180-5:232" propertyKey="18" id="0:4870"/>
+            <Ellipse width="330" height="210" name="Path" id="0:4871"/>
+            <Fill fillRule="clockwise" name="Fill" id="0:4872"><SolidColor colorValue="FFA9CFF6" name="Color" id="0:4873"><DataBindContext sourcePathIds="5:100-5:180-5:250" propertyKey="37" id="0:4874"/></SolidColor><Feather strength="130" name="Feather" id="0:4875"/></Fill>
+        </Shape>
+        <StateMachine name="State Machine 1" id="5:602">
+            <StateMachineLayer name="Rays" id="0:4876"><AnyState x="400" y="-120" id="0:4877"/><ExitState x="560" y="-120" id="0:4878"/><EntryState x="0" y="0" id="0:4879"><StateTransition stateToId="5:603" id="0:4880"/></EntryState><AnimationState animationId="5:604" x="200" y="0" id="5:603"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="600" loopValue="loop" name="Rays Turn" id="5:604">
+            <KeyedObject objectId="5:642" id="0:4881"><KeyedProperty property="rotation" id="0:4882"><KeyFrameDouble value="0" frame="0" interpolationType="linear" id="0:4883"/><KeyFrameDouble value="0.78539819" frame="600" interpolationType="linear" id="0:4884"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="5:600" name="Weather Hero" id="0:4885"/>
+
+    <!-- Forecast icon. Same shapes as the hero; layers fade by the slot's mode. -->
+    <Artboard isComponent="true" clip="false" defaultStateMachineId="5:702" viewModelId="5:400" viewModelInstanceId="5:431" width="56" height="46" x="1900" y="2000" styleId="5:701" name="Weather Icon" id="5:700">
+        <LayoutComponentStyle name="Icon Style" id="5:701"/>
+        <Node x="28" y="23" name="Icon Root" id="0:4886">
+            <Node opacity="0" name="Fog Lines" id="5:710">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:61" id="0:4887"/>
+                <Shape y="14" name="Line 1" id="0:4888"><Rectangle width="30" height="3" cornerRadiusTL="1.5" name="Path" id="0:4889"/><Fill name="Fill" id="0:4890"><SolidColor colorValue="FFAEB8C6" name="Color" id="0:4891"/></Fill></Shape>
+                <Shape x="3" y="19.5" name="Line 2" id="0:4892"><Rectangle width="20" height="3" cornerRadiusTL="1.5" name="Path" id="0:4893"/><Fill name="Fill" id="0:4894"><SolidColor colorValue="99AEB8C6" name="Color" id="0:4895"/></Fill></Shape>
+            </Node>
+            <Node opacity="0" name="Wind Lines" id="5:711">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:62" id="0:4896"/>
+                <Shape x="-3" y="14" name="Line 1" id="0:4897"><Rectangle width="28" height="2.6" cornerRadiusTL="1.3" name="Path" id="0:4898"/><Fill name="Fill" id="0:4899"><SolidColor colorValue="FF7FC4CC" name="Color" id="0:4900"/></Fill></Shape>
+                <Shape x="5" y="19" name="Line 2" id="0:4901"><Rectangle width="24" height="2.6" cornerRadiusTL="1.3" name="Path" id="0:4902"/><Fill name="Fill" id="0:4903"><SolidColor colorValue="B37FC4CC" name="Color" id="0:4904"/></Fill></Shape>
+            </Node>
+            <Node name="Cloud" id="5:712">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:56" id="0:4905"/>
+                <Node name="Cloud Sway" id="5:713">
+                    <Shape scaleX="0.072" scaleY="0.072" name="Cloud Dark" opacity="0" id="0:4906">
+                        <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:57" id="0:4907"/>
+                        <PointsPath isClosed="true" isClockwise="false" name="Cloud Path" id="0:4908">
+<CubicDetachedVertex outDistance="43.563999" x="165.537" y="149.42999" id="0:4909"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="43.563999" outRotation="-1.5707964" outDistance="37.422001" x="244.416" y="70.550003" id="0:4910"/>
+<CubicDetachedVertex inRotation="0.22738574" inDistance="35.886761" outRotation="-1.5798259" outDistance="79.185226" x="183.384" y="-6.277" id="0:4911"/>
+<CubicDetachedVertex inDistance="79.349998" outRotation="3.1415927" outDistance="54.478001" x="38.919998" y="-149.42999" id="0:4912"/>
+<CubicDetachedVertex inRotation="-1.0657444" inDistance="50.877029" outRotation="-2.7332096" outDistance="8.1611385" x="-87.601997" y="-74.749001" id="0:4913"/>
+<CubicDetachedVertex inDistance="8.6789999" outRotation="3.1415927" outDistance="31.268" x="-112.027" y="-79.794998" id="0:4914"/>
+<CubicDetachedVertex inRotation="-1.4406648" inDistance="30.447439" outRotation="2.9458377" outDistance="41.479206" x="-173.052" y="-26.289" id="0:4915"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="43.055" outRotation="1.5707964" outDistance="48.995998" x="-244.416" y="60.715" id="0:4916"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="48.994999" outRotation="7.3281546e-05" outDistance="13.646" x="-155.703" y="149.429" id="0:4917"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="9.3500004" x="165.537" y="149.42999" id="0:4918"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:4919"><LinearGradient startX="-120" startY="-150" endX="60" endY="150" name="Gradient" id="0:4920"><GradientStop colorValue="FFA7B2C3" position="0" id="0:4921"/><GradientStop colorValue="FF55627A" position="1" id="0:4922"/></LinearGradient></Fill>
+                    </Shape>
+                    <Shape scaleX="0.072" scaleY="0.072" name="Cloud Light" id="0:4923">
+                        <PointsPath isClosed="true" isClockwise="false" name="Cloud Path" id="0:4924">
+<CubicDetachedVertex outDistance="43.563999" x="165.537" y="149.42999" id="0:4925"/>
+<CubicDetachedVertex inRotation="1.5707964" inDistance="43.563999" outRotation="-1.5707964" outDistance="37.422001" x="244.416" y="70.550003" id="0:4926"/>
+<CubicDetachedVertex inRotation="0.22738574" inDistance="35.886761" outRotation="-1.5798259" outDistance="79.185226" x="183.384" y="-6.277" id="0:4927"/>
+<CubicDetachedVertex inDistance="79.349998" outRotation="3.1415927" outDistance="54.478001" x="38.919998" y="-149.42999" id="0:4928"/>
+<CubicDetachedVertex inRotation="-1.0657444" inDistance="50.877029" outRotation="-2.7332096" outDistance="8.1611385" x="-87.601997" y="-74.749001" id="0:4929"/>
+<CubicDetachedVertex inDistance="8.6789999" outRotation="3.1415927" outDistance="31.268" x="-112.027" y="-79.794998" id="0:4930"/>
+<CubicDetachedVertex inRotation="-1.4406648" inDistance="30.447439" outRotation="2.9458377" outDistance="41.479206" x="-173.052" y="-26.289" id="0:4931"/>
+<CubicDetachedVertex inRotation="-1.5707964" inDistance="43.055" outRotation="1.5707964" outDistance="48.995998" x="-244.416" y="60.715" id="0:4932"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="48.994999" outRotation="7.3281546e-05" outDistance="13.646" x="-155.703" y="149.429" id="0:4933"/>
+<CubicDetachedVertex inRotation="3.1415927" inDistance="9.3500004" x="165.537" y="149.42999" id="0:4934"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:4935"><LinearGradient startX="-120" startY="-150" endX="60" endY="170" name="Gradient" id="0:4936"><GradientStop colorValue="FFFFFFFF" position="0" id="0:4937"/><GradientStop colorValue="FFB9D8F6" position="1" id="0:4938"><DataBindContext sourcePathIds="5:100-5:180-5:255" propertyKey="38" id="0:4939"/></GradientStop></LinearGradient></Fill>
+                    </Shape>
+                </Node>
+            </Node>
+            <Node opacity="0" name="Bolt" id="5:714">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:60" id="0:4940"/>
+                <Shape x="2" y="16" scaleX="0.095" scaleY="0.095" name="Bolt Shape" id="5:715">
+                    <PointsPath isClosed="true" x="-60.5" y="-105.5" name="Bolt Path" id="0:4941">
+                        <StraightVertex x="33.807865" y="0" id="0:4942"/><StraightVertex x="92.081833" y="0" id="0:4943"/><StraightVertex x="69.767761" y="74.733078" id="0:4944"/><StraightVertex x="125.88971" y="74.733078" id="0:4945"/><StraightVertex x="21.352324" y="211.2989" id="0:4946"/><StraightVertex x="44.411903" y="101.42347" id="0:4947"/><StraightVertex x="1.7794092" y="101.42347" id="0:4948"/>
+                    </PointsPath>
+                    <Fill name="Fill" id="0:4949"><SolidColor colorValue="FFFFB52B" name="Color" id="0:4950"/></Fill>
+                </Shape>
+            </Node>
+            <Node opacity="0" name="Drops" id="5:716">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:58" id="0:4951"/>
+                <Node name="Drops Fall" id="5:717">
+                    <Shape x="-9" y="15" scaleX="0.075" scaleY="0.085" name="Drop 1" id="0:4952"><PointsPath isClosed="true" isClockwise="false" y="-44" name="Path" id="0:4953">
+<CubicAsymmetricVertex rotation="-1.9067639" inDistance="13.95452" outDistance="18.497849" x="19.739645" y="40.546295" id="0:4954"/>
+<StraightVertex x="2.2439635e-06" y="-1.0308067e-05" id="0:4955"/>
+<CubicAsymmetricVertex rotation="1.8928561" inDistance="18.727518" outDistance="13.230703" x="-17.274456" y="38.945793" id="0:4956"/>
+<StraightVertex radius="5" x="-22.430267" y="67.221489" id="0:4957"/>
+<CubicMirroredVertex distance="19.739643" x="2.2439635e-06" y="88.561661" id="0:4958"/>
+<StraightVertex radius="5" x="23.47418" y="67.221489" id="0:4959"/>
+                    </PointsPath><Fill name="Fill" id="0:4960"><SolidColor colorValue="FF45A1F0" name="Color" id="0:4961"/></Fill></Shape>
+                    <Shape x="0" y="18" scaleX="0.075" scaleY="0.085" name="Drop 2" id="0:4962"><PointsPath isClosed="true" isClockwise="false" y="-44" name="Path" id="0:4963">
+<CubicAsymmetricVertex rotation="-1.9067639" inDistance="13.95452" outDistance="18.497849" x="19.739645" y="40.546295" id="0:4964"/>
+<StraightVertex x="2.2439635e-06" y="-1.0308067e-05" id="0:4965"/>
+<CubicAsymmetricVertex rotation="1.8928561" inDistance="18.727518" outDistance="13.230703" x="-17.274456" y="38.945793" id="0:4966"/>
+<StraightVertex radius="5" x="-22.430267" y="67.221489" id="0:4967"/>
+<CubicMirroredVertex distance="19.739643" x="2.2439635e-06" y="88.561661" id="0:4968"/>
+<StraightVertex radius="5" x="23.47418" y="67.221489" id="0:4969"/>
+                    </PointsPath><Fill name="Fill" id="0:4970"><SolidColor colorValue="FF45A1F0" name="Color" id="0:4971"/></Fill></Shape>
+                    <Shape x="9" y="15" scaleX="0.075" scaleY="0.085" name="Drop 3" id="0:4972"><PointsPath isClosed="true" isClockwise="false" y="-44" name="Path" id="0:4973">
+<CubicAsymmetricVertex rotation="-1.9067639" inDistance="13.95452" outDistance="18.497849" x="19.739645" y="40.546295" id="0:4974"/>
+<StraightVertex x="2.2439635e-06" y="-1.0308067e-05" id="0:4975"/>
+<CubicAsymmetricVertex rotation="1.8928561" inDistance="18.727518" outDistance="13.230703" x="-17.274456" y="38.945793" id="0:4976"/>
+<StraightVertex radius="5" x="-22.430267" y="67.221489" id="0:4977"/>
+<CubicMirroredVertex distance="19.739643" x="2.2439635e-06" y="88.561661" id="0:4978"/>
+<StraightVertex radius="5" x="23.47418" y="67.221489" id="0:4979"/>
+                    </PointsPath><Fill name="Fill" id="0:4980"><SolidColor colorValue="FF45A1F0" name="Color" id="0:4981"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Node opacity="0" name="Flakes" id="5:718">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:59" id="0:4982"/>
+                <Node name="Flakes Fall" id="5:719">
+                    <Shape x="-7" y="17" name="Flake 1" id="0:4983"><Rectangle width="1.5" height="8" cornerRadiusTL="0.75" name="Arm" id="0:4984"/><Rectangle width="1.5" height="8" rotation="1.0471976" cornerRadiusTL="0.75" name="Arm" id="0:4985"/><Rectangle width="1.5" height="8" rotation="2.0943951" cornerRadiusTL="0.75" name="Arm" id="0:4986"/><Fill name="Fill" id="0:4987"><SolidColor colorValue="FF7DB6EE" name="Color" id="0:4988"><DataBindContext sourcePathIds="5:100-5:180-5:255" propertyKey="37" id="0:4989"/></SolidColor></Fill></Shape>
+                    <Shape x="6" y="19" name="Flake 2" id="0:4990"><Rectangle width="1.5" height="8" cornerRadiusTL="0.75" name="Arm" id="0:4991"/><Rectangle width="1.5" height="8" rotation="1.0471976" cornerRadiusTL="0.75" name="Arm" id="0:4992"/><Rectangle width="1.5" height="8" rotation="2.0943951" cornerRadiusTL="0.75" name="Arm" id="0:4993"/><Fill name="Fill" id="0:4994"><SolidColor colorValue="FF7DB6EE" name="Color" id="0:4995"><DataBindContext sourcePathIds="5:100-5:180-5:255" propertyKey="37" id="0:4996"/></SolidColor></Fill></Shape>
+                </Node>
+            </Node>
+            <Node name="Sky" id="5:720">
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="18" converterId="5:52" id="0:4997"/>
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="13" converterId="5:53" id="0:4998"/>
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="14" converterId="5:54" id="0:4999"/>
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="16" converterId="5:55" id="0:5000"/>
+                <DataBindContext sourcePathIds="5:400-5:411" propertyKey="17" converterId="5:55" id="0:5001"/>
+                <Node name="Sun" id="5:721">
+                    <DataBindContext sourcePathIds="5:400-5:412" propertyKey="18" converterId="5:71" id="0:5002"/>
+                    <Shape name="Disc" id="0:5003"><Ellipse width="19" height="19" name="Path" id="0:5004"/><Fill name="Fill" id="0:5005"><RadialGradient startX="-3" startY="-4" endX="8" endY="9" name="Gradient" id="0:5006"><GradientStop colorValue="FFFFE66E" position="0" id="0:5007"/><GradientStop colorValue="FFFFA31F" position="1" id="0:5008"/></RadialGradient></Fill></Shape>
+                    <Shape name="Glow" id="0:5009"><Ellipse width="24" height="24" name="Path" id="0:5010"/><Fill fillRule="clockwise" name="Fill" id="0:5011"><SolidColor colorValue="66FFAE2B" name="Color" id="0:5012"/><Feather strength="12" name="Feather" id="0:5013"/></Fill></Shape>
+                </Node>
+                <Node opacity="0" scaleX="0.22" scaleY="0.22" name="Moon" id="5:722">
+                    <DataBindContext sourcePathIds="5:400-5:412" propertyKey="18" converterId="5:30" id="0:5014"/>
+                    <Shape name="Crescent" id="0:5015">
+                        <PointsPath isClosed="true" isClockwise="false" name="Path" id="0:5016">
+                            <CubicDetachedVertex x="-14.03" y="-47.99" outRotation="2.857" outDistance="23.98" inRotation="2.3562" inDistance="24.21" id="0:5017"/>
+                            <CubicDetachedVertex x="-49.78" y="4.7" inRotation="-1.6651" inDistance="23.98" outRotation="1.4765" outDistance="23.98" id="0:5018"/>
+                            <CubicDetachedVertex x="-4.7" y="49.78" inRotation="-3.0473" inDistance="23.98" outRotation="0.0942" outDistance="23.98" id="0:5019"/>
+                            <CubicDetachedVertex x="47.99" y="14.03" inRotation="1.8553" inDistance="23.98" outRotation="2.3562" outDistance="24.21" id="0:5020"/>
+                            <CubicDetachedVertex x="-14" y="14" inRotation="0.7854" inDistance="24.21" outRotation="-2.3562" outDistance="24.21" id="0:5021"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:5022"><SolidColor colorValue="FFB9C6FA" name="Color" id="0:5023"/></Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+        <StateMachine name="State Machine 1" id="5:702">
+            <StateMachineLayer name="Sway" id="0:5024"><AnyState x="400" y="-120" id="0:5025"/><ExitState x="560" y="-120" id="0:5026"/><EntryState x="0" y="0" id="0:5027"><StateTransition stateToId="5:703" id="0:5028"/></EntryState><AnimationState animationId="5:704" x="200" y="0" id="5:703"/></StateMachineLayer>
+            <StateMachineLayer name="Fall" id="0:5029"><AnyState x="400" y="-120" id="0:5030"/><ExitState x="560" y="-120" id="0:5031"/><EntryState x="0" y="0" id="0:5032"><StateTransition stateToId="5:705" id="0:5033"/></EntryState><AnimationState animationId="5:706" x="200" y="0" id="5:705"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="150" loopValue="pingPong" name="Icon Sway" id="5:704">
+            <KeyedObject objectId="5:713" id="0:5034"><KeyedProperty property="x" id="0:5035"><KeyFrameDouble value="-0.8" frame="0" interpolationType="cubic" id="0:5036"><CubicEaseInterpolator id="0:5037"/></KeyFrameDouble><KeyFrameDouble value="0.8" frame="150" id="0:5038"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="90" loopValue="loop" name="Icon Fall" id="5:706">
+            <KeyedObject objectId="5:717" id="0:5039"><KeyedProperty property="y" id="0:5040"><KeyFrameDouble value="-3" frame="0" interpolationType="linear" id="0:5041"/><KeyFrameDouble value="4" frame="90" interpolationType="linear" id="0:5042"/></KeyedProperty>
+                <KeyedProperty property="opacity" id="0:5043"><KeyFrameDouble value="0" frame="0" interpolationType="linear" id="0:5044"/><KeyFrameDouble value="1" frame="22" interpolationType="linear" id="0:5045"/><KeyFrameDouble value="1" frame="64" interpolationType="linear" id="0:5046"/><KeyFrameDouble value="0" frame="90" interpolationType="linear" id="0:5047"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:719" id="0:5048"><KeyedProperty property="y" id="0:5049"><KeyFrameDouble value="-2" frame="0" interpolationType="linear" id="0:5050"/><KeyFrameDouble value="2.5" frame="90" interpolationType="linear" id="0:5051"/></KeyedProperty>
+                <KeyedProperty property="opacity" id="0:5052"><KeyFrameDouble value="0" frame="0" interpolationType="linear" id="0:5053"/><KeyFrameDouble value="1" frame="22" interpolationType="linear" id="0:5054"/><KeyFrameDouble value="1" frame="64" interpolationType="linear" id="0:5055"/><KeyFrameDouble value="0" frame="90" interpolationType="linear" id="0:5056"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="5:700" name="Weather Icon" id="0:5057"/>
+</Rive>

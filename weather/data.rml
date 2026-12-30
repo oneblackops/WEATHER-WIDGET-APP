@@ -1,0 +1,250 @@
+<Rive version="1" kind="fragment">
+    <ScriptAsset file="weather/WeatherModes.luau" isModule="true" folderPath="weather" name="WeatherModes" id="5:1" codeFileId="0:5694"/>
+    <ScriptAsset file="weather/IconLayer.luau" name="IconLayer" id="5:2" codeFileId="0:10778"/>
+    <ScriptAsset file="weather/WeatherEngine.luau" name="WeatherEngine" id="5:3" codeFileId="0:11576"/>
+    <ScriptAsset file="weather/WeatherParticles.luau" name="WeatherParticles" id="5:4" codeFileId="0:33055"/>
+    <ScriptAsset file="weather/LiquidFill.luau" name="LiquidFill" id="5:5" codeFileId="0:54565"/>
+    <ScriptAsset file="weather/LabSlider.luau" name="LabSlider" id="5:6" codeFileId="0:57104"/>
+    <ScriptAsset file="weather/LabButton.luau" name="LabButton" id="5:7" codeFileId="0:62441"/>
+
+    <DataEnumCustom name="WeatherMode" id="5:10">
+        <DataEnumValue key="clear" value="Clear" id="5:11"/>
+        <DataEnumValue key="partlyCloudy" value="Partly Cloudy" id="5:12"/>
+        <DataEnumValue key="cloudy" value="Cloudy" id="5:13"/>
+        <DataEnumValue key="drizzle" value="Drizzle" id="5:14"/>
+        <DataEnumValue key="rain" value="Rain" id="5:15"/>
+        <DataEnumValue key="storm" value="Storm" id="5:16"/>
+        <DataEnumValue key="wind" value="Wind" id="5:17"/>
+        <DataEnumValue key="fog" value="Fog" id="5:18"/>
+        <DataEnumValue key="snow" value="Snow" id="5:19"/>
+    </DataEnumCustom>
+    <DataEnumCustom name="ThemeMode" id="5:20">
+        <DataEnumValue key="auto" value="Auto" id="5:21"/>
+        <DataEnumValue key="light" value="Light" id="5:22"/>
+        <DataEnumValue key="dark" value="Dark" id="5:23"/>
+    </DataEnumCustom>
+    <DataEnumCustom name="WidgetSize" id="5:24">
+        <DataEnumValue key="small" value="Small" id="5:25"/>
+        <DataEnumValue key="medium" value="Medium" id="5:26"/>
+        <DataEnumValue key="large" value="Large" id="5:27"/>
+    </DataEnumCustom>
+
+    <!-- Icon layers: weatherMode -> enum index -> layer value -> short ease -->
+    <DataConverterToNumber name="Mode To Index" id="5:30"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Icon Ease" id="5:31"/>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Sky" id="5:32"><ScriptInputString propertyValue="sky" name="layer" id="0:3766"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Sky X" id="5:33"><ScriptInputString propertyValue="skyX" name="layer" id="0:3767"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Sky Y" id="5:34"><ScriptInputString propertyValue="skyY" name="layer" id="0:3768"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Sky Scale" id="5:35"><ScriptInputString propertyValue="skyS" name="layer" id="0:3769"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Cloud" id="5:36"><ScriptInputString propertyValue="cloud" name="layer" id="0:3770"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Dark" id="5:37"><ScriptInputString propertyValue="dark" name="layer" id="0:3771"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Drops" id="5:38"><ScriptInputString propertyValue="drops" name="layer" id="0:3772"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Flakes" id="5:39"><ScriptInputString propertyValue="flakes" name="layer" id="0:3773"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Bolt" id="5:40"><ScriptInputString propertyValue="bolt" name="layer" id="0:3774"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Fog" id="5:41"><ScriptInputString propertyValue="fog" name="layer" id="0:3775"/></ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="5:2" name="Layer Wind" id="5:42"><ScriptInputString propertyValue="wind" name="layer" id="0:3776"/></ScriptedDataConverter>
+    <DataConverterGroup name="Icon Sky" id="5:52"><DataConverterGroupItem converterId="5:30" id="0:3777"/><DataConverterGroupItem converterId="5:32" id="0:3778"/><DataConverterGroupItem converterId="5:31" id="0:3779"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Sky X" id="5:53"><DataConverterGroupItem converterId="5:30" id="0:3780"/><DataConverterGroupItem converterId="5:33" id="0:3781"/><DataConverterGroupItem converterId="5:31" id="0:3782"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Sky Y" id="5:54"><DataConverterGroupItem converterId="5:30" id="0:3783"/><DataConverterGroupItem converterId="5:34" id="0:3784"/><DataConverterGroupItem converterId="5:31" id="0:3785"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Sky Scale" id="5:55"><DataConverterGroupItem converterId="5:30" id="0:3786"/><DataConverterGroupItem converterId="5:35" id="0:3787"/><DataConverterGroupItem converterId="5:31" id="0:3788"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Cloud" id="5:56"><DataConverterGroupItem converterId="5:30" id="0:3789"/><DataConverterGroupItem converterId="5:36" id="0:3790"/><DataConverterGroupItem converterId="5:31" id="0:3791"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Dark" id="5:57"><DataConverterGroupItem converterId="5:30" id="0:3792"/><DataConverterGroupItem converterId="5:37" id="0:3793"/><DataConverterGroupItem converterId="5:31" id="0:3794"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Drops" id="5:58"><DataConverterGroupItem converterId="5:30" id="0:3795"/><DataConverterGroupItem converterId="5:38" id="0:3796"/><DataConverterGroupItem converterId="5:31" id="0:3797"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Flakes" id="5:59"><DataConverterGroupItem converterId="5:30" id="0:3798"/><DataConverterGroupItem converterId="5:39" id="0:3799"/><DataConverterGroupItem converterId="5:31" id="0:3800"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Bolt" id="5:60"><DataConverterGroupItem converterId="5:30" id="0:3801"/><DataConverterGroupItem converterId="5:40" id="0:3802"/><DataConverterGroupItem converterId="5:31" id="0:3803"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Fog" id="5:61"><DataConverterGroupItem converterId="5:30" id="0:3804"/><DataConverterGroupItem converterId="5:41" id="0:3805"/><DataConverterGroupItem converterId="5:31" id="0:3806"/></DataConverterGroup>
+    <DataConverterGroup name="Icon Wind" id="5:62"><DataConverterGroupItem converterId="5:30" id="0:3807"/><DataConverterGroupItem converterId="5:42" id="0:3808"/><DataConverterGroupItem converterId="5:31" id="0:3809"/></DataConverterGroup>
+
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="0" name="One Minus" id="5:70"/>
+    <DataConverterGroup name="Is Day" id="5:71"><DataConverterGroupItem converterId="5:30" id="0:3810"/><DataConverterGroupItem converterId="5:70" id="0:3811"/></DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.06" name="Lift To Scale" id="5:72"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="-4" name="Lift To Y" id="5:73"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="20" maxOutput="340" name="Specular X S" id="5:74"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="40" maxOutput="640" name="Specular X M" id="5:75"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="30" maxOutput="490" name="Specular X L" id="5:76"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="180" name="Specular Y" id="5:77"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="190" name="Solar X" id="5:78"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="26" name="Solar Y" id="5:79"/>
+
+    <!-- The public API. Set these from your app; every motion value is derived. -->
+    <ViewModel defaultInstanceId="5:101" name="WeatherWidgetVM" id="5:100">
+        <ViewModelPropertyString name="cityName" id="5:110"/>
+        <ViewModelPropertyString name="conditionLabel" id="5:111"/>
+        <ViewModelPropertyString name="forecastSummary" id="5:112"/>
+        <ViewModelPropertyString name="timestampLabel" id="5:113"/>
+        <ViewModelPropertyString name="sunriseTime" id="5:114"/>
+        <ViewModelPropertyString name="sunsetTime" id="5:115"/>
+        <ViewModelPropertyString name="daylightDuration" id="5:116"/>
+        <ViewModelPropertyString name="tempUnit" id="5:117"/>
+        <ViewModelPropertyEnumCustom enumId="5:10" name="weatherMode" id="5:120"/>
+        <ViewModelPropertyNumber name="wmoCode" id="5:121"/>
+        <ViewModelPropertyBoolean name="isNight" id="5:122"/>
+        <ViewModelPropertyEnumCustom enumId="5:20" name="themeMode" id="5:123"/>
+        <ViewModelPropertyNumber name="currentTemp" id="5:130"/>
+        <ViewModelPropertyNumber name="tempHigh" id="5:131"/>
+        <ViewModelPropertyNumber name="tempLow" id="5:132"/>
+        <ViewModelPropertyNumber name="precipChance" id="5:133"/>
+        <ViewModelPropertyNumber name="humidity" id="5:134"/>
+        <ViewModelPropertyNumber name="windSpeed" id="5:135"/>
+        <ViewModelPropertyNumber name="windDirectionDeg" id="5:136"/>
+        <ViewModelPropertyNumber name="daylightProgress" id="5:137"/>
+        <ViewModelPropertyBoolean name="useManualOverrides" id="5:140"/>
+        <ViewModelPropertyNumber name="rainIntensity" id="5:141"/>
+        <ViewModelPropertyNumber name="rainSpread" id="5:142"/>
+        <ViewModelPropertyNumber name="rainFlow" id="5:143"/>
+        <ViewModelPropertyNumber name="windSpeedNorm" id="5:144"/>
+        <ViewModelPropertyNumber name="cloudCoverage" id="5:145"/>
+        <ViewModelPropertyNumber name="lightningFrequency" id="5:146"/>
+        <ViewModelPropertyNumber name="glowIntensity" id="5:147"/>
+        <ViewModelPropertyNumber name="dropScale" id="5:148"/>
+        <ViewModelPropertyNumber name="snowIntensity" id="5:150"/>
+        <ViewModelPropertyNumber name="snowSpread" id="5:151"/>
+        <ViewModelPropertyNumber name="snowFallSpeed" id="5:152"/>
+        <ViewModelPropertyNumber name="snowFlutter" id="5:153"/>
+        <ViewModelPropertyNumber name="snowFlakeSize" id="5:154"/>
+        <ViewModelPropertyNumber name="snowDrift" id="5:155"/>
+        <ViewModelPropertyNumber name="glassOpacity" id="5:160"/>
+        <ViewModelPropertyBoolean name="showBackdrop" id="5:161"/>
+        <ViewModelPropertyEnumCustom enumId="5:24" name="widgetSize" id="5:162"/>
+        <ViewModelPropertyList name="hourlyItems" id="5:170"/>
+        <ViewModelPropertyList name="dailyItems" id="5:171"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="5:200" name="fx" id="5:180"/>
+        <ViewModelInstance exports="true" name="Default" id="5:101">
+            <ViewModelInstanceString propertyValue="San Francisco" viewModelPropertyId="5:110" id="0:3812"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="5:111" id="0:3813"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="5:112" id="0:3814"/>
+            <ViewModelInstanceString propertyValue="Tuesday, 11:56" viewModelPropertyId="5:113" id="0:3815"/>
+            <ViewModelInstanceString propertyValue="4:53 am" viewModelPropertyId="5:114" id="0:3816"/>
+            <ViewModelInstanceString propertyValue="8:13 pm" viewModelPropertyId="5:115" id="0:3817"/>
+            <ViewModelInstanceString propertyValue="15 h 20 m" viewModelPropertyId="5:116" id="0:3818"/>
+            <ViewModelInstanceString propertyValue="C" viewModelPropertyId="5:117" id="0:3819"/>
+            <ViewModelInstanceEnum propertyValue="5:12" viewModelPropertyId="5:120" id="0:3820"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="5:121" id="0:3821"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:122" id="0:3822"/>
+            <ViewModelInstanceEnum propertyValue="5:21" viewModelPropertyId="5:123" id="0:3823"/>
+            <ViewModelInstanceNumber propertyValue="25" viewModelPropertyId="5:130" id="0:3824"/>
+            <ViewModelInstanceNumber propertyValue="27" viewModelPropertyId="5:131" id="0:3825"/>
+            <ViewModelInstanceNumber propertyValue="18" viewModelPropertyId="5:132" id="0:3826"/>
+            <ViewModelInstanceNumber propertyValue="60" viewModelPropertyId="5:133" id="0:3827"/>
+            <ViewModelInstanceNumber propertyValue="73" viewModelPropertyId="5:134" id="0:3828"/>
+            <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="5:135" id="0:3829"/>
+            <ViewModelInstanceNumber propertyValue="270" viewModelPropertyId="5:136" id="0:3830"/>
+            <ViewModelInstanceNumber propertyValue="0.46" viewModelPropertyId="5:137" id="0:3831"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:140" id="0:3832"/>
+            <ViewModelInstanceNumber propertyValue="0.6" viewModelPropertyId="5:141" id="0:3833"/>
+            <ViewModelInstanceNumber propertyValue="0.3" viewModelPropertyId="5:142" id="0:3834"/>
+            <ViewModelInstanceNumber propertyValue="0.15" viewModelPropertyId="5:143" id="0:3835"/>
+            <ViewModelInstanceNumber propertyValue="0.25" viewModelPropertyId="5:144" id="0:3836"/>
+            <ViewModelInstanceNumber propertyValue="0.6" viewModelPropertyId="5:145" id="0:3837"/>
+            <ViewModelInstanceNumber propertyValue="0.4" viewModelPropertyId="5:146" id="0:3838"/>
+            <ViewModelInstanceNumber propertyValue="0.75" viewModelPropertyId="5:147" id="0:3839"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:148" id="0:3840"/>
+            <ViewModelInstanceNumber propertyValue="0.65" viewModelPropertyId="5:150" id="0:3841"/>
+            <ViewModelInstanceNumber propertyValue="0.55" viewModelPropertyId="5:151" id="0:3842"/>
+            <ViewModelInstanceNumber propertyValue="0.4" viewModelPropertyId="5:152" id="0:3843"/>
+            <ViewModelInstanceNumber propertyValue="0.6" viewModelPropertyId="5:153" id="0:3844"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:154" id="0:3845"/>
+            <ViewModelInstanceNumber propertyValue="0.1" viewModelPropertyId="5:155" id="0:3846"/>
+            <ViewModelInstanceNumber propertyValue="0.55" viewModelPropertyId="5:160" id="0:3847"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="5:161" id="0:3848"/>
+            <ViewModelInstanceEnum propertyValue="5:25" viewModelPropertyId="5:162" id="0:3849"/>
+            <ViewModelInstanceList viewModelPropertyId="5:170" id="0:3850">
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:431" id="0:3851"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:432" id="0:3852"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:433" id="0:3853"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:434" id="0:3854"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:435" id="0:3855"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:436" id="0:3856"/>
+            </ViewModelInstanceList>
+            <ViewModelInstanceList viewModelPropertyId="5:171" id="0:3857">
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:441" id="0:3858"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:442" id="0:3859"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:443" id="0:3860"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:444" id="0:3861"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:445" id="0:3862"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:446" id="0:3863"/>
+                <ViewModelInstanceListItem viewModelId="5:400" viewModelInstanceId="5:447" id="0:3864"/>
+            </ViewModelInstanceList>
+            <ViewModelInstanceViewModel propertyValue="5:201" viewModelPropertyId="5:180" id="0:3865"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- One forecast slot. The app sets the first block; the engine writes the second. -->
+    <ViewModel defaultInstanceId="5:431" name="ForecastItemVM" id="5:400">
+        <ViewModelPropertyString name="label" id="5:410"/>
+        <ViewModelPropertyEnumCustom enumId="5:10" name="mode" id="5:411"/>
+        <ViewModelPropertyBoolean name="isNight" id="5:412"/>
+        <ViewModelPropertyNumber name="temp" id="5:413"/>
+        <ViewModelPropertyNumber name="precipChance" id="5:414"/>
+        <ViewModelPropertyNumber name="tempHigh" id="5:415"/>
+        <ViewModelPropertyNumber name="tempLow" id="5:416"/>
+        <ViewModelPropertyBoolean name="hover" id="5:420"/>
+        <ViewModelPropertyBoolean name="tapped" id="5:421"/>
+        <ViewModelPropertyNumber name="lift" id="5:422"/>
+        <ViewModelPropertyNumber name="fill" id="5:423"/>
+        <ViewModelPropertyNumber name="dim" id="5:424"/>
+        <ViewModelPropertyString name="tempText" id="5:425"/>
+        <ViewModelPropertyString name="highText" id="5:426"/>
+        <ViewModelPropertyString name="lowText" id="5:427"/>
+        <ViewModelInstance exports="true" name="Hour 1" id="5:431"><ViewModelInstanceString propertyValue="12 PM" viewModelPropertyId="5:410" id="0:3866"/><ViewModelInstanceEnum propertyValue="5:12" viewModelPropertyId="5:411" id="0:3867"/><ViewModelInstanceNumber propertyValue="25" viewModelPropertyId="5:413" id="0:3868"/><ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="5:414" id="0:3869"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3870"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3871"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3872"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3873"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3874"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3875"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3876"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3877"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3878"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3879"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3880"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Hour 2" id="5:432"><ViewModelInstanceString propertyValue="1 PM" viewModelPropertyId="5:410" id="0:3881"/><ViewModelInstanceEnum propertyValue="5:14" viewModelPropertyId="5:411" id="0:3882"/><ViewModelInstanceNumber propertyValue="24" viewModelPropertyId="5:413" id="0:3883"/><ViewModelInstanceNumber propertyValue="55" viewModelPropertyId="5:414" id="0:3884"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3885"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3886"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3887"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3888"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3889"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3890"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3891"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3892"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3893"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3894"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3895"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Hour 3" id="5:433"><ViewModelInstanceString propertyValue="2 PM" viewModelPropertyId="5:410" id="0:3896"/><ViewModelInstanceEnum propertyValue="5:15" viewModelPropertyId="5:411" id="0:3897"/><ViewModelInstanceNumber propertyValue="24" viewModelPropertyId="5:413" id="0:3898"/><ViewModelInstanceNumber propertyValue="80" viewModelPropertyId="5:414" id="0:3899"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3900"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3901"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3902"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3903"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3904"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3905"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3906"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3907"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3908"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3909"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3910"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Hour 4" id="5:434"><ViewModelInstanceString propertyValue="3 PM" viewModelPropertyId="5:410" id="0:3911"/><ViewModelInstanceEnum propertyValue="5:13" viewModelPropertyId="5:411" id="0:3912"/><ViewModelInstanceNumber propertyValue="25" viewModelPropertyId="5:413" id="0:3913"/><ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="5:414" id="0:3914"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3915"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3916"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3917"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3918"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3919"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3920"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3921"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3922"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3923"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3924"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3925"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Hour 5" id="5:435"><ViewModelInstanceString propertyValue="4 PM" viewModelPropertyId="5:410" id="0:3926"/><ViewModelInstanceEnum propertyValue="5:12" viewModelPropertyId="5:411" id="0:3927"/><ViewModelInstanceNumber propertyValue="26" viewModelPropertyId="5:413" id="0:3928"/><ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="5:414" id="0:3929"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3930"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3931"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3932"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3933"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3934"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3935"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3936"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3937"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3938"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3939"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3940"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Hour 6" id="5:436"><ViewModelInstanceString propertyValue="5 PM" viewModelPropertyId="5:410" id="0:3941"/><ViewModelInstanceEnum propertyValue="5:11" viewModelPropertyId="5:411" id="0:3942"/><ViewModelInstanceNumber propertyValue="26" viewModelPropertyId="5:413" id="0:3943"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:414" id="0:3944"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3945"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:415" id="0:3946"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:416" id="0:3947"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3948"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3949"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3950"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3951"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3952"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3953"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3954"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3955"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 1" id="5:441"><ViewModelInstanceString propertyValue="Today" viewModelPropertyId="5:410" id="0:3956"/><ViewModelInstanceEnum propertyValue="5:12" viewModelPropertyId="5:411" id="0:3957"/><ViewModelInstanceNumber propertyValue="60" viewModelPropertyId="5:414" id="0:3958"/><ViewModelInstanceNumber propertyValue="27" viewModelPropertyId="5:415" id="0:3959"/><ViewModelInstanceNumber propertyValue="18" viewModelPropertyId="5:416" id="0:3960"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3961"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:3962"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3963"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3964"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3965"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3966"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3967"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3968"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3969"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3970"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 2" id="5:442"><ViewModelInstanceString propertyValue="Wed" viewModelPropertyId="5:410" id="0:3971"/><ViewModelInstanceEnum propertyValue="5:15" viewModelPropertyId="5:411" id="0:3972"/><ViewModelInstanceNumber propertyValue="65" viewModelPropertyId="5:414" id="0:3973"/><ViewModelInstanceNumber propertyValue="22" viewModelPropertyId="5:415" id="0:3974"/><ViewModelInstanceNumber propertyValue="15" viewModelPropertyId="5:416" id="0:3975"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3976"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:3977"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3978"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3979"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3980"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3981"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3982"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3983"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3984"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:3985"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 3" id="5:443"><ViewModelInstanceString propertyValue="Thu" viewModelPropertyId="5:410" id="0:3986"/><ViewModelInstanceEnum propertyValue="5:11" viewModelPropertyId="5:411" id="0:3987"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:414" id="0:3988"/><ViewModelInstanceNumber propertyValue="28" viewModelPropertyId="5:415" id="0:3989"/><ViewModelInstanceNumber propertyValue="17" viewModelPropertyId="5:416" id="0:3990"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:3991"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:3992"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:3993"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:3994"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:3995"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:3996"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:3997"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:3998"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:3999"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:4000"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 4" id="5:444"><ViewModelInstanceString propertyValue="Fri" viewModelPropertyId="5:410" id="0:4001"/><ViewModelInstanceEnum propertyValue="5:17" viewModelPropertyId="5:411" id="0:4002"/><ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="5:414" id="0:4003"/><ViewModelInstanceNumber propertyValue="24" viewModelPropertyId="5:415" id="0:4004"/><ViewModelInstanceNumber propertyValue="16" viewModelPropertyId="5:416" id="0:4005"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:4006"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:4007"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:4008"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:4009"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:4010"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:4011"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:4012"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:4013"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:4014"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:4015"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 5" id="5:445"><ViewModelInstanceString propertyValue="Sat" viewModelPropertyId="5:410" id="0:4016"/><ViewModelInstanceEnum propertyValue="5:16" viewModelPropertyId="5:411" id="0:4017"/><ViewModelInstanceNumber propertyValue="90" viewModelPropertyId="5:414" id="0:4018"/><ViewModelInstanceNumber propertyValue="20" viewModelPropertyId="5:415" id="0:4019"/><ViewModelInstanceNumber propertyValue="13" viewModelPropertyId="5:416" id="0:4020"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:4021"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:4022"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:4023"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:4024"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:4025"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:4026"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:4027"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:4028"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:4029"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:4030"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 6" id="5:446"><ViewModelInstanceString propertyValue="Sun" viewModelPropertyId="5:410" id="0:4031"/><ViewModelInstanceEnum propertyValue="5:14" viewModelPropertyId="5:411" id="0:4032"/><ViewModelInstanceNumber propertyValue="35" viewModelPropertyId="5:414" id="0:4033"/><ViewModelInstanceNumber propertyValue="21" viewModelPropertyId="5:415" id="0:4034"/><ViewModelInstanceNumber propertyValue="14" viewModelPropertyId="5:416" id="0:4035"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:4036"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:4037"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:4038"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:4039"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:4040"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:4041"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:4042"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:4043"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:4044"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:4045"/></ViewModelInstance>
+        <ViewModelInstance exports="true" name="Day 7" id="5:447"><ViewModelInstanceString propertyValue="Mon" viewModelPropertyId="5:410" id="0:4046"/><ViewModelInstanceEnum propertyValue="5:13" viewModelPropertyId="5:411" id="0:4047"/><ViewModelInstanceNumber propertyValue="20" viewModelPropertyId="5:414" id="0:4048"/><ViewModelInstanceNumber propertyValue="23" viewModelPropertyId="5:415" id="0:4049"/><ViewModelInstanceNumber propertyValue="15" viewModelPropertyId="5:416" id="0:4050"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:424" id="0:4051"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:413" id="0:4052"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:412" id="0:4053"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:420" id="0:4054"/><ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:421" id="0:4055"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:422" id="0:4056"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:423" id="0:4057"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:425" id="0:4058"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:426" id="0:4059"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:427" id="0:4060"/></ViewModelInstance>
+    </ViewModel>
+
+    <!-- Internal. WeatherEngine writes these every frame; do not set them from an app. -->
+    <ViewModel defaultInstanceId="5:201" name="WeatherFxVM" id="5:200">
+        <ViewModelPropertyEnumCustom enumId="5:10" name="mode" id="5:210"/>
+        <ViewModelPropertyNumber name="sun" id="5:211"/><ViewModelPropertyNumber name="moon" id="5:212"/>
+        <ViewModelPropertyNumber name="cloudA" id="5:213"/><ViewModelPropertyNumber name="cloudB" id="5:214"/>
+        <ViewModelPropertyNumber name="cloudX" id="5:215"/><ViewModelPropertyNumber name="cloudY" id="5:216"/>
+        <ViewModelPropertyNumber name="cloudBX" id="5:217"/><ViewModelPropertyNumber name="cloudBY" id="5:218"/>
+        <ViewModelPropertyNumber name="cloudScale" id="5:219"/>
+        <ViewModelPropertyNumber name="skyX" id="5:220"/><ViewModelPropertyNumber name="skyY" id="5:221"/><ViewModelPropertyNumber name="skyScale" id="5:222"/>
+        <ViewModelPropertyNumber name="rain" id="5:223"/><ViewModelPropertyNumber name="spread" id="5:224"/><ViewModelPropertyNumber name="flow" id="5:225"/>
+        <ViewModelPropertyNumber name="wind" id="5:226"/><ViewModelPropertyNumber name="snow" id="5:227"/><ViewModelPropertyNumber name="fog" id="5:228"/>
+        <ViewModelPropertyNumber name="stars" id="5:229"/><ViewModelPropertyNumber name="flash" id="5:230"/><ViewModelPropertyNumber name="bolt" id="5:231"/>
+        <ViewModelPropertyNumber name="glow" id="5:232"/><ViewModelPropertyNumber name="px" id="5:234"/><ViewModelPropertyNumber name="py" id="5:235"/>
+        <ViewModelPropertyNumber name="specX" id="5:236"/><ViewModelPropertyNumber name="specY" id="5:237"/>
+        <ViewModelPropertyNumber name="burst" id="5:238"/><ViewModelPropertyNumber name="tap" id="5:239"/>
+        <ViewModelPropertyNumber name="solarX" id="5:240"/><ViewModelPropertyNumber name="solarY" id="5:241"/><ViewModelPropertyNumber name="solarTrim" id="5:242"/>
+        <ViewModelPropertyNumber name="rayScale" id="5:243"/><ViewModelPropertyNumber name="bleed" id="5:244"/><ViewModelPropertyNumber name="backdrop" id="5:245"/>
+        <ViewModelPropertyNumber name="snowSpread" id="5:290"/><ViewModelPropertyNumber name="snowFall" id="5:291"/><ViewModelPropertyNumber name="snowFlutter" id="5:292"/>
+        <ViewModelPropertyNumber name="snowSize" id="5:293"/><ViewModelPropertyNumber name="snowDrift" id="5:294"/><ViewModelPropertyNumber name="dropScale" id="5:295"/>
+        <ViewModelPropertyNumber name="ptrX" id="5:296"/><ViewModelPropertyNumber name="ptrY" id="5:297"/>
+        <ViewModelPropertyNumber name="glowX" id="5:298"/><ViewModelPropertyNumber name="glowY" id="5:299"/>
+        <ViewModelPropertyColor name="glowColor" id="5:250"/><ViewModelPropertyColor name="cloudTop" id="5:251"/><ViewModelPropertyColor name="cloudMid" id="5:252"/><ViewModelPropertyColor name="cloudBot" id="5:253"/>
+        <ViewModelPropertyColor name="rainColor" id="5:254"/><ViewModelPropertyColor name="snowColor" id="5:255"/>
+        <ViewModelPropertyColor name="amb0" id="5:256"/><ViewModelPropertyColor name="amb1" id="5:257"/><ViewModelPropertyColor name="amb2" id="5:258"/><ViewModelPropertyColor name="amb3" id="5:259"/>
+        <ViewModelPropertyColor name="text1" id="5:260"/><ViewModelPropertyColor name="text2" id="5:261"/>
+        <ViewModelPropertyColor name="cardA" id="5:262"/><ViewModelPropertyColor name="cardB" id="5:263"/><ViewModelPropertyColor name="rim" id="5:264"/>
+        <ViewModelPropertyColor name="pill" id="5:265"/><ViewModelPropertyColor name="pillHi" id="5:266"/><ViewModelPropertyColor name="track" id="5:267"/>
+        <ViewModelPropertyString name="tempText" id="5:280"/><ViewModelPropertyString name="highText" id="5:281"/><ViewModelPropertyString name="lowText" id="5:282"/>
+        <ViewModelPropertyString name="rainText" id="5:283"/><ViewModelPropertyString name="humText" id="5:284"/><ViewModelPropertyString name="windText" id="5:285"/>
+        <ViewModelPropertyString name="condUpper" id="5:286"/><ViewModelPropertyString name="headline" id="5:287"/><ViewModelPropertyString name="summary" id="5:288"/>
+        <ViewModelInstance exports="true" name="Default" id="5:201">
+            <ViewModelInstanceEnum propertyValue="5:12" viewModelPropertyId="5:210" id="0:4061"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:219" id="0:4062"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:222" id="0:4063"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:243" id="0:4064"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:245" id="0:4065"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:295" id="0:4066"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:211" id="0:4067"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:212" id="0:4068"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:213" id="0:4069"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:214" id="0:4070"/><ViewModelInstanceNumber propertyValue="186" viewModelPropertyId="5:215" id="0:4071"/><ViewModelInstanceNumber propertyValue="208" viewModelPropertyId="5:216" id="0:4072"/><ViewModelInstanceNumber propertyValue="278" viewModelPropertyId="5:217" id="0:4073"/><ViewModelInstanceNumber propertyValue="158" viewModelPropertyId="5:218" id="0:4074"/>
+            <ViewModelInstanceNumber propertyValue="254" viewModelPropertyId="5:220" id="0:4075"/><ViewModelInstanceNumber propertyValue="138" viewModelPropertyId="5:221" id="0:4076"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:223" id="0:4077"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:224" id="0:4078"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:225" id="0:4079"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:226" id="0:4080"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:227" id="0:4081"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:228" id="0:4082"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:229" id="0:4083"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:230" id="0:4084"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:231" id="0:4085"/>
+            <ViewModelInstanceNumber propertyValue="0.75" viewModelPropertyId="5:232" id="0:4086"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:234" id="0:4087"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:235" id="0:4088"/><ViewModelInstanceNumber propertyValue="0.5" viewModelPropertyId="5:236" id="0:4089"/><ViewModelInstanceNumber propertyValue="0.5" viewModelPropertyId="5:237" id="0:4090"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:238" id="0:4091"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:239" id="0:4092"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:240" id="0:4093"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:241" id="0:4094"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:242" id="0:4095"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:244" id="0:4096"/>
+            <ViewModelInstanceNumber propertyValue="0.5" viewModelPropertyId="5:290" id="0:4097"/><ViewModelInstanceNumber propertyValue="0.4" viewModelPropertyId="5:291" id="0:4098"/><ViewModelInstanceNumber propertyValue="0.5" viewModelPropertyId="5:292" id="0:4099"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="5:293" id="0:4100"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:294" id="0:4101"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:296" id="0:4102"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="5:297" id="0:4103"/><ViewModelInstanceNumber propertyValue="200" viewModelPropertyId="5:298" id="0:4104"/><ViewModelInstanceNumber propertyValue="205" viewModelPropertyId="5:299" id="0:4105"/>
+            <ViewModelInstanceColor propertyValue="FFA9CFF6" viewModelPropertyId="5:250" id="0:4106"/><ViewModelInstanceColor propertyValue="FFFFFFFF" viewModelPropertyId="5:251" id="0:4107"/><ViewModelInstanceColor propertyValue="FFCBE5FC" viewModelPropertyId="5:252" id="0:4108"/><ViewModelInstanceColor propertyValue="FF86BDF3" viewModelPropertyId="5:253" id="0:4109"/><ViewModelInstanceColor propertyValue="FF4C9FEA" viewModelPropertyId="5:254" id="0:4110"/><ViewModelInstanceColor propertyValue="FF7DB6EE" viewModelPropertyId="5:255" id="0:4111"/><ViewModelInstanceColor propertyValue="FFE4E5EA" viewModelPropertyId="5:256" id="0:4112"/><ViewModelInstanceColor propertyValue="FFF3E29B" viewModelPropertyId="5:257" id="0:4113"/><ViewModelInstanceColor propertyValue="FFF1CDB4" viewModelPropertyId="5:258" id="0:4114"/><ViewModelInstanceColor propertyValue="FFBAD6EC" viewModelPropertyId="5:259" id="0:4115"/>
+            <ViewModelInstanceColor propertyValue="FF0C0D12" viewModelPropertyId="5:260" id="0:4116"/><ViewModelInstanceColor propertyValue="FF5E636D" viewModelPropertyId="5:261" id="0:4117"/><ViewModelInstanceColor propertyValue="9EFFFFFF" viewModelPropertyId="5:262" id="0:4118"/><ViewModelInstanceColor propertyValue="73EFF2F7" viewModelPropertyId="5:263" id="0:4119"/><ViewModelInstanceColor propertyValue="F2FFFFFF" viewModelPropertyId="5:264" id="0:4120"/><ViewModelInstanceColor propertyValue="3DFFFFFF" viewModelPropertyId="5:265" id="0:4121"/><ViewModelInstanceColor propertyValue="99FFFFFF" viewModelPropertyId="5:266" id="0:4122"/><ViewModelInstanceColor propertyValue="40101828" viewModelPropertyId="5:267" id="0:4123"/>
+            <ViewModelInstanceString propertyValue="25°" viewModelPropertyId="5:280" id="0:4124"/><ViewModelInstanceString propertyValue="27°" viewModelPropertyId="5:281" id="0:4125"/><ViewModelInstanceString propertyValue="18°" viewModelPropertyId="5:282" id="0:4126"/><ViewModelInstanceString propertyValue="60%" viewModelPropertyId="5:283" id="0:4127"/><ViewModelInstanceString propertyValue="73%" viewModelPropertyId="5:284" id="0:4128"/><ViewModelInstanceString propertyValue="10 km/h" viewModelPropertyId="5:285" id="0:4129"/><ViewModelInstanceString propertyValue="PARTLY CLOUDY" viewModelPropertyId="5:286" id="0:4130"/><ViewModelInstanceString propertyValue="Partly cloudy 25°C" viewModelPropertyId="5:287" id="0:4131"/><ViewModelInstanceString propertyValue="" viewModelPropertyId="5:288" id="0:4132"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

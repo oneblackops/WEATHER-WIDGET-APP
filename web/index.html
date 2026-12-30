@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Widget test harness</title>
+<style>
+  :root { color-scheme: dark; font: 14px/1.4 Inter, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #101216; color: #fff; display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 24px; padding: 24px; }
+  aside { background: #1d1f24; border-radius: 24px; padding: 20px; align-self: start; }
+  h1 { font-size: 19px; margin: 0 0 16px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { padding: 0; margin-bottom: 8px; color: #a5a9b3; font-weight: 600; font-size: 13px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .two { grid-template-columns: repeat(2, 1fr); margin-top: 6px; }
+  button { font: inherit; font-size: 13px; color: #fff; background: #33363d; border: 0; border-radius: 99px; min-height: 34px; padding: 0 6px; cursor: pointer; }
+  button:hover { background: #41454e; }
+  button[aria-pressed="true"] { background: #fff; color: #10131a; }
+  :focus-visible { outline: 2px solid #7fc0ff; outline-offset: 2px; }
+  label { display: grid; grid-template-columns: 1fr auto; font-size: 13px; color: #d3d6dc; margin-bottom: 10px; }
+  output { color: #fff; font-variant-numeric: tabular-nums; }
+  input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #6fb6f5; margin: 4px 0 0; }
+  input[type=search] { font: inherit; width: 100%; min-height: 36px; border-radius: 99px; border: 1px solid #4a4e58; background: #14161a; color: #fff; padding: 0 14px; margin-bottom: 6px; }
+  #status { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: #b9bdc6; }
+  main { display: grid; place-items: center; }
+  /* Shown through the widget when its own backdrop is off. */
+  #stage { position: relative; width: 100%; border-radius: 36px; overflow: hidden; background:
+    radial-gradient(circle at 78% 22%, #ffd76a 0 9%, transparent 9.4%), radial-gradient(circle at 18% 74%, #ff7a59 0 13%, transparent 13.4%),
+    radial-gradient(circle at 70% 88%, #4b8dff 0 16%, transparent 16.4%), linear-gradient(135deg, #8fb7e6, #d9c6e8 55%, #f3d3bd); }
+  #glass { position: absolute; -webkit-backdrop-filter: blur(28px) saturate(1.5); backdrop-filter: blur(28px) saturate(1.5); }
+  canvas { position: relative; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+  @media (max-width: 1100px) { body { grid-template-columns: 1fr 1fr; } main { grid-column: 1 / -1; grid-row: 1; } }
+  @media (max-width: 640px) { body { grid-template-columns: 1fr; padding: 12px; } }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Weather Widget</h1>
+  <fieldset><legend>Size</legend><div class="row" data-group="size"></div></fieldset>
+  <fieldset><legend>Condition</legend><div class="row" data-group="weatherMode"></div></fieldset>
+  <fieldset><legend>Appearance</legend><div class="row" data-group="themeMode"></div>
+    <div class="row two"><button data-toggle="isNight">Night</button><button data-toggle="showBackdrop">Rive backdrop</button></div></fieldset>
+  <fieldset><legend>Live weather</legend>
+    <input type="search" id="city" value="San Francisco" aria-label="City">
+    <button id="live" aria-pressed="false" style="width:100%">Connect live API</button>
+    <p id="status" role="status">Using sample data</p></fieldset>
+  <fieldset id="data"><legend>Weather data</legend></fieldset>
+</aside>
+<main><div id="stage"><div id="glass"></div><canvas id="canvas" aria-label="Animated weather widget" role="img"></canvas></div></main>
+<aside>
+  <button data-toggle="useManualOverrides" style="width:100%;margin-bottom:16px">Manual control</button>
+  <fieldset id="rain"><legend>Rain</legend></fieldset>
+  <fieldset id="snow"><legend>Snow</legend></fieldset>
+  <fieldset id="sky"><legend>Sky</legend></fieldset>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.61.0/rive.js"></script>
+<script type="module">
+import { setProps, setForecast, fetchOpenMeteo } from './weather-adapter.js';
+
+const $ = (s) => document.querySelector(s);
+const SIZES = { // artboard, its size, and the glass card inside it: x, y, w, h, radius
+  S: ['Weather Widget S', 480, 480, [60, 54, 360, 372, 46], 560], M: ['Weather Widget M', 820, 460, [70, 66, 680, 316, 52], 900], L: ['Weather Widget L', 640, 580, [62, 56, 516, 458, 46], 720],
+};
+const RAIN = ['rain', 'drizzle', 'storm'];
+const state = {
+  weatherMode: 'partlyCloudy', wmoCode: -1, themeMode: 'auto', isNight: false, showBackdrop: true, useManualOverrides: false,
+  currentTemp: 25, precipChance: 60, humidity: 73, windSpeed: 10, windDirectionDeg: 270, daylightProgress: 0.46, glassOpacity: 0.55,
+  rainIntensity: 0.6, rainSpread: 0.3, rainFlow: 0.15, dropScale: 1, windSpeedNorm: 0.25, cloudCoverage: 0.6, lightningFrequency: 0.4, glowIntensity: 0.75,
+  snowIntensity: 0.65, snowSpread: 0.55, snowFallSpeed: 0.4, snowFlutter: 0.6, snowFlakeSize: 1, snowDrift: 0.1,
+};
+let size = 'S', rive = null, vm = null, forecast = null, buffer = null, controls = {};
+
+function set(props) { Object.assign(state, props); if (vm) setProps(vm, props); paint(); }
+
+function paint() {
+  for (const g of document.querySelectorAll('[data-group]')) for (const b of g.children)
+    b.setAttribute('aria-pressed', b.value === (g.dataset.group === 'size' ? size : state[g.dataset.group]));
+  for (const b of document.querySelectorAll('[data-toggle]')) b.setAttribute('aria-pressed', state[b.dataset.toggle]);
+  for (const [name, { input, out, digits }] of Object.entries(controls)) { input.value = state[name]; out.value = (+state[name]).toFixed(digits); }
+}
+
+function load() {
+  const [artboard, w, h, [x, y, cw, ch, r], max] = SIZES[size];
+  const stage = $('#stage'); stage.style.maxWidth = max + 'px'; stage.style.aspectRatio = `${w}/${h}`;
+  const scale = stage.clientWidth / w;
+  $('#glass').style.cssText = `left:${x / w * 100}%;top:${y / h * 100}%;width:${cw / w * 100}%;height:${ch / h * 100}%;border-radius:${r * scale}px`;
+  rive?.cleanup(); vm = null;
+  rive = new window.rive.Rive({
+    canvas: $('#canvas'), buffer, artboard, stateMachine: 'State Machine 1', autoplay: true, autoBind: true,
+    onLoad() {
+      rive.resizeDrawingSurfaceToCanvas();
+      vm = rive.viewModelInstance;
+      setProps(vm, state);
+      if (forecast) setForecast(vm, forecast);
+      window.__ready = true; window.__vm = vm;
+    },
+    onLoadError() { $('#status').textContent = 'The .riv file did not load. Run "rive . --publish" and copy it to web/.'; },
+  });
+  paint();
+}
+
+function group(name, options, pick) {
+  const el = $(`[data-group="${name}"]`);
+  for (const [value, text] of options) { const b = document.createElement('button'); b.value = value; b.textContent = text; b.onclick = () => pick(value); el.append(b); }
+}
+group('size', [['S', 'Small'], ['M', 'Medium'], ['L', 'Large']], (v) => { size = v; load(); });
+group('weatherMode', [['clear', 'Clear'], ['partlyCloudy', 'Partly'], ['cloudy', 'Cloudy'], ['drizzle', 'Drizzle'], ['rain', 'Rain'], ['storm', 'Storm'], ['wind', 'Wind'], ['fog', 'Fog'], ['snow', 'Snow']],
+  (v) => { stopLive(); set({ weatherMode: v, wmoCode: -1 }); });
+group('themeMode', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], (v) => set({ themeMode: v }));
+for (const b of document.querySelectorAll('[data-toggle]')) b.onclick = () => set({ [b.dataset.toggle]: !state[b.dataset.toggle] });
+
+function slider(where, name, text, min, max, needs) {
+  const manual = where !== '#data', digits = max > 2 ? 0 : 2;
+  const label = document.createElement('label'), input = document.createElement('input'), out = document.createElement('output');
+  Object.assign(input, { type: 'range', min, max, step: max > 2 ? 1 : 0.01 });
+  label.append(text, out, input); $(where).append(label); controls[name] = { input, out, digits };
+  input.oninput = () => {
+    const next = { [name]: +input.value };
+    if (manual) next.useManualOverrides = true;
+    if (needs && !needs.includes(state.weatherMode)) { stopLive(); next.weatherMode = needs[0]; next.wmoCode = -1; }
+    set(next);
+  };
+}
+slider('#data', 'currentTemp', 'Temperature °C', -20, 45); slider('#data', 'precipChance', 'Rain chance %', 0, 100); slider('#data', 'humidity', 'Humidity %', 0, 100);
+slider('#data', 'windSpeed', 'Wind speed km/h', 0, 100); slider('#data', 'daylightProgress', 'Daylight progress', 0, 1); slider('#data', 'glassOpacity', 'Glass opacity', 0, 1);
+slider('#rain', 'rainIntensity', 'Intensity', 0, 1, RAIN); slider('#rain', 'rainSpread', 'Spread', 0, 1, RAIN); slider('#rain', 'rainFlow', 'Flow, left to right', -1, 1, RAIN); slider('#rain', 'dropScale', 'Drop size', 0.5, 2, RAIN);
+slider('#snow', 'snowIntensity', 'Intensity', 0, 1, ['snow']); slider('#snow', 'snowSpread', 'Spread', 0, 1, ['snow']); slider('#snow', 'snowFallSpeed', 'Fall speed', 0, 1, ['snow']);
+slider('#snow', 'snowFlutter', 'Flutter', 0, 1, ['snow']); slider('#snow', 'snowFlakeSize', 'Flake size', 0.5, 2, ['snow']); slider('#snow', 'snowDrift', 'Drift, left to right', -1, 1, ['snow']);
+slider('#sky', 'cloudCoverage', 'Cloud coverage', 0, 1); slider('#sky', 'windSpeedNorm', 'Wind strength', 0, 1); slider('#sky', 'lightningFrequency', 'Lightning frequency', 0, 1, ['storm']); slider('#sky', 'glowIntensity', 'Glow', 0, 1);
+
+let timer = 0, request = null;
+function stopLive() { clearInterval(timer); timer = 0; request?.abort(); if ($('#live').getAttribute('aria-pressed') === 'true') $('#status').textContent = 'Live updates off'; $('#live').setAttribute('aria-pressed', 'false'); }
+async function refresh() {
+  request?.abort(); const mine = request = new AbortController();
+  $('#status').textContent = 'Loading…';
+  try {
+    const geo = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent($('#city').value.trim()), { signal: mine.signal }).then((r) => r.json());
+    const place = geo.results?.[0];
+    if (!place) { stopLive(); $('#status').textContent = 'No city by that name. Check the spelling.'; return; }
+    const live = await fetchOpenMeteo({ latitude: place.latitude, longitude: place.longitude, city: place.name }, mine.signal);
+    forecast = live.forecast;
+    set({ ...live.props, useManualOverrides: false });
+    if (vm) setForecast(vm, forecast);
+    $('#status').textContent = `Live from Open-Meteo, ${live.props.timestampLabel}`;
+  } catch (e) { if (e.name !== 'AbortError') { stopLive(); $('#status').textContent = 'Could not reach Open-Meteo. Check your connection and try again.'; } }
+}
+function startLive() { clearInterval(timer); $('#live').setAttribute('aria-pressed', 'true'); timer = setInterval(refresh, 10 * 60 * 1000); refresh(); }
+$('#live').onclick = () => (timer ? stopLive() : startLive());
+$('#city').onkeydown = (e) => { if (e.key === 'Enter') startLive(); };
+addEventListener('resize', () => { rive?.resizeDrawingSurfaceToCanvas(); $('#glass').style.borderRadius = SIZES[size][3][4] * $('#stage').clientWidth / SIZES[size][1] + 'px'; });
+
+buffer = await fetch('./weather-widget.riv').then((r) => r.arrayBuffer());
+load();
+</script>
+</body>
+</html>

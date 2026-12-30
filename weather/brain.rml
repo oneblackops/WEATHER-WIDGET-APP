@@ -1,0 +1,136 @@
+<Rive version="1" kind="fragment">
+    <!-- The one state machine behind every widget size. Each timeline is a weather
+         recipe: it keys the engine's r... inputs. Edit a recipe in the timeline and
+         every size follows. Transitions blend recipes, and can be interrupted. -->
+    <Artboard isComponent="true" clip="false" defaultStateMachineId="5:520" viewModelId="5:100" viewModelInstanceId="5:101" width="80" height="80" x="2100" y="2000" styleId="5:501" name="Weather Brain" id="5:500">
+        <LayoutComponentStyle name="Brain Style" id="5:501"/>
+        <ScriptedDrawable scriptAssetId="5:3" name="Weather Engine" id="5:510">
+            <ScriptInputNumber propertyValue="1" name="rSun" id="5:511"/>
+            <ScriptInputNumber propertyValue="0.4" name="rCloud" id="5:512"/>
+            <ScriptInputNumber propertyValue="0" name="rDark" id="5:513"/>
+            <ScriptInputNumber propertyValue="0" name="rRain" id="5:514"/>
+            <ScriptInputNumber propertyValue="0" name="rSnow" id="5:515"/>
+            <ScriptInputNumber propertyValue="0" name="rFog" id="5:516"/>
+            <ScriptInputNumber propertyValue="0" name="rWind" id="5:517"/>
+            <ScriptInputNumber propertyValue="0" name="rStorm" id="5:518"/>
+            <ScriptInputNumber propertyValue="1" name="response" id="0:3490"/>
+        </ScriptedDrawable>
+        <StateMachine name="Weather State Machine" id="5:520">
+            <StateMachineLayer name="Weather" id="5:521">
+                <AnyState x="0" y="260" id="0:3491">
+                    <StateTransition stateToId="5:531" duration="900" enableEarlyExit="true" id="0:3492"><TransitionViewModelCondition id="0:3493"><TransitionPropertyViewModelComparator id="0:3494"><BindablePropertyEnum id="0:3495"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3496"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:11" id="0:3497"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:532" duration="900" enableEarlyExit="true" id="0:3498"><TransitionViewModelCondition id="0:3499"><TransitionPropertyViewModelComparator id="0:3500"><BindablePropertyEnum id="0:3501"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3502"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:12" id="0:3503"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:533" duration="900" enableEarlyExit="true" id="0:3504"><TransitionViewModelCondition id="0:3505"><TransitionPropertyViewModelComparator id="0:3506"><BindablePropertyEnum id="0:3507"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3508"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:13" id="0:3509"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:534" duration="900" enableEarlyExit="true" id="0:3510"><TransitionViewModelCondition id="0:3511"><TransitionPropertyViewModelComparator id="0:3512"><BindablePropertyEnum id="0:3513"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3514"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:14" id="0:3515"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:535" duration="900" enableEarlyExit="true" id="0:3516"><TransitionViewModelCondition id="0:3517"><TransitionPropertyViewModelComparator id="0:3518"><BindablePropertyEnum id="0:3519"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3520"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:15" id="0:3521"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:536" duration="900" enableEarlyExit="true" id="0:3522"><TransitionViewModelCondition id="0:3523"><TransitionPropertyViewModelComparator id="0:3524"><BindablePropertyEnum id="0:3525"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3526"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:16" id="0:3527"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:537" duration="900" enableEarlyExit="true" id="0:3528"><TransitionViewModelCondition id="0:3529"><TransitionPropertyViewModelComparator id="0:3530"><BindablePropertyEnum id="0:3531"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3532"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:17" id="0:3533"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:538" duration="900" enableEarlyExit="true" id="0:3534"><TransitionViewModelCondition id="0:3535"><TransitionPropertyViewModelComparator id="0:3536"><BindablePropertyEnum id="0:3537"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3538"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:18" id="0:3539"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="5:539" duration="900" enableEarlyExit="true" id="0:3540"><TransitionViewModelCondition id="0:3541"><TransitionPropertyViewModelComparator id="0:3542"><BindablePropertyEnum id="0:3543"><DataBindContext sourcePathIds="5:100-5:180-5:210" propertyKey="637" id="0:3544"/></BindablePropertyEnum></TransitionPropertyViewModelComparator><TransitionValueEnumComparator value="5:19" id="0:3545"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <ExitState x="700" y="-120" id="0:3546"/>
+                <EntryState x="0" y="0" id="0:3547"><StateTransition stateToId="5:532" id="0:3548"/></EntryState>
+                <AnimationState animationId="5:541" x="300" y="0" id="5:531"/>
+                <AnimationState animationId="5:542" x="340" y="65" id="5:532"/>
+                <AnimationState animationId="5:543" x="370" y="130" id="5:533"/>
+                <AnimationState animationId="5:544" x="390" y="195" id="5:534"/>
+                <AnimationState animationId="5:545" x="400" y="260" id="5:535"/>
+                <AnimationState animationId="5:546" x="390" y="325" id="5:536"/>
+                <AnimationState animationId="5:547" x="370" y="390" id="5:537"/>
+                <AnimationState animationId="5:548" x="340" y="455" id="5:538"/>
+                <AnimationState animationId="5:549" x="300" y="520" id="5:539"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="60" name="clear" id="5:541">
+            <KeyedObject objectId="5:511" id="0:3549"><KeyedProperty propertyKey="243" id="0:3550"><KeyFrameDouble value="1" id="0:3551"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3552"><KeyedProperty propertyKey="243" id="0:3553"><KeyFrameDouble value="0" id="0:3554"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3555"><KeyedProperty propertyKey="243" id="0:3556"><KeyFrameDouble value="0" id="0:3557"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3558"><KeyedProperty propertyKey="243" id="0:3559"><KeyFrameDouble value="0" id="0:3560"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3561"><KeyedProperty propertyKey="243" id="0:3562"><KeyFrameDouble value="0" id="0:3563"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3564"><KeyedProperty propertyKey="243" id="0:3565"><KeyFrameDouble value="0" id="0:3566"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3567"><KeyedProperty propertyKey="243" id="0:3568"><KeyFrameDouble value="0" id="0:3569"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3570"><KeyedProperty propertyKey="243" id="0:3571"><KeyFrameDouble value="0" id="0:3572"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="partlyCloudy" id="5:542">
+            <KeyedObject objectId="5:511" id="0:3573"><KeyedProperty propertyKey="243" id="0:3574"><KeyFrameDouble value="1" id="0:3575"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3576"><KeyedProperty propertyKey="243" id="0:3577"><KeyFrameDouble value="0.4" id="0:3578"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3579"><KeyedProperty propertyKey="243" id="0:3580"><KeyFrameDouble value="0" id="0:3581"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3582"><KeyedProperty propertyKey="243" id="0:3583"><KeyFrameDouble value="0" id="0:3584"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3585"><KeyedProperty propertyKey="243" id="0:3586"><KeyFrameDouble value="0" id="0:3587"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3588"><KeyedProperty propertyKey="243" id="0:3589"><KeyFrameDouble value="0" id="0:3590"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3591"><KeyedProperty propertyKey="243" id="0:3592"><KeyFrameDouble value="0" id="0:3593"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3594"><KeyedProperty propertyKey="243" id="0:3595"><KeyFrameDouble value="0" id="0:3596"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="cloudy" id="5:543">
+            <KeyedObject objectId="5:511" id="0:3597"><KeyedProperty propertyKey="243" id="0:3598"><KeyFrameDouble value="0" id="0:3599"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3600"><KeyedProperty propertyKey="243" id="0:3601"><KeyFrameDouble value="0.88" id="0:3602"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3603"><KeyedProperty propertyKey="243" id="0:3604"><KeyFrameDouble value="0.24" id="0:3605"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3606"><KeyedProperty propertyKey="243" id="0:3607"><KeyFrameDouble value="0" id="0:3608"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3609"><KeyedProperty propertyKey="243" id="0:3610"><KeyFrameDouble value="0" id="0:3611"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3612"><KeyedProperty propertyKey="243" id="0:3613"><KeyFrameDouble value="0" id="0:3614"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3615"><KeyedProperty propertyKey="243" id="0:3616"><KeyFrameDouble value="0.05" id="0:3617"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3618"><KeyedProperty propertyKey="243" id="0:3619"><KeyFrameDouble value="0" id="0:3620"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="drizzle" id="5:544">
+            <KeyedObject objectId="5:511" id="0:3621"><KeyedProperty propertyKey="243" id="0:3622"><KeyFrameDouble value="0" id="0:3623"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3624"><KeyedProperty propertyKey="243" id="0:3625"><KeyFrameDouble value="0.7" id="0:3626"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3627"><KeyedProperty propertyKey="243" id="0:3628"><KeyFrameDouble value="0.14" id="0:3629"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3630"><KeyedProperty propertyKey="243" id="0:3631"><KeyFrameDouble value="0.3" id="0:3632"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3633"><KeyedProperty propertyKey="243" id="0:3634"><KeyFrameDouble value="0" id="0:3635"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3636"><KeyedProperty propertyKey="243" id="0:3637"><KeyFrameDouble value="0.12" id="0:3638"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3639"><KeyedProperty propertyKey="243" id="0:3640"><KeyFrameDouble value="0" id="0:3641"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3642"><KeyedProperty propertyKey="243" id="0:3643"><KeyFrameDouble value="0" id="0:3644"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="rain" id="5:545">
+            <KeyedObject objectId="5:511" id="0:3645"><KeyedProperty propertyKey="243" id="0:3646"><KeyFrameDouble value="0" id="0:3647"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3648"><KeyedProperty propertyKey="243" id="0:3649"><KeyFrameDouble value="0.86" id="0:3650"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3651"><KeyedProperty propertyKey="243" id="0:3652"><KeyFrameDouble value="0.42" id="0:3653"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3654"><KeyedProperty propertyKey="243" id="0:3655"><KeyFrameDouble value="0.68" id="0:3656"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3657"><KeyedProperty propertyKey="243" id="0:3658"><KeyFrameDouble value="0" id="0:3659"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3660"><KeyedProperty propertyKey="243" id="0:3661"><KeyFrameDouble value="0" id="0:3662"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3663"><KeyedProperty propertyKey="243" id="0:3664"><KeyFrameDouble value="0.1" id="0:3665"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3666"><KeyedProperty propertyKey="243" id="0:3667"><KeyFrameDouble value="0" id="0:3668"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="storm" id="5:546">
+            <KeyedObject objectId="5:511" id="0:3669"><KeyedProperty propertyKey="243" id="0:3670"><KeyFrameDouble value="0" id="0:3671"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3672"><KeyedProperty propertyKey="243" id="0:3673"><KeyFrameDouble value="1" id="0:3674"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3675"><KeyedProperty propertyKey="243" id="0:3676"><KeyFrameDouble value="0.82" id="0:3677"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3678"><KeyedProperty propertyKey="243" id="0:3679"><KeyFrameDouble value="0.9" id="0:3680"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3681"><KeyedProperty propertyKey="243" id="0:3682"><KeyFrameDouble value="0" id="0:3683"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3684"><KeyedProperty propertyKey="243" id="0:3685"><KeyFrameDouble value="0" id="0:3686"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3687"><KeyedProperty propertyKey="243" id="0:3688"><KeyFrameDouble value="0.28" id="0:3689"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3690"><KeyedProperty propertyKey="243" id="0:3691"><KeyFrameDouble value="1" id="0:3692"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="wind" id="5:547">
+            <KeyedObject objectId="5:511" id="0:3693"><KeyedProperty propertyKey="243" id="0:3694"><KeyFrameDouble value="0.9" id="0:3695"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3696"><KeyedProperty propertyKey="243" id="0:3697"><KeyFrameDouble value="0.55" id="0:3698"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3699"><KeyedProperty propertyKey="243" id="0:3700"><KeyFrameDouble value="0.05" id="0:3701"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3702"><KeyedProperty propertyKey="243" id="0:3703"><KeyFrameDouble value="0" id="0:3704"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3705"><KeyedProperty propertyKey="243" id="0:3706"><KeyFrameDouble value="0" id="0:3707"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3708"><KeyedProperty propertyKey="243" id="0:3709"><KeyFrameDouble value="0" id="0:3710"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3711"><KeyedProperty propertyKey="243" id="0:3712"><KeyFrameDouble value="0.8" id="0:3713"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3714"><KeyedProperty propertyKey="243" id="0:3715"><KeyFrameDouble value="0" id="0:3716"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="fog" id="5:548">
+            <KeyedObject objectId="5:511" id="0:3717"><KeyedProperty propertyKey="243" id="0:3718"><KeyFrameDouble value="0.4" id="0:3719"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3720"><KeyedProperty propertyKey="243" id="0:3721"><KeyFrameDouble value="0.6" id="0:3722"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3723"><KeyedProperty propertyKey="243" id="0:3724"><KeyFrameDouble value="0.16" id="0:3725"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3726"><KeyedProperty propertyKey="243" id="0:3727"><KeyFrameDouble value="0" id="0:3728"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3729"><KeyedProperty propertyKey="243" id="0:3730"><KeyFrameDouble value="0" id="0:3731"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3732"><KeyedProperty propertyKey="243" id="0:3733"><KeyFrameDouble value="1" id="0:3734"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3735"><KeyedProperty propertyKey="243" id="0:3736"><KeyFrameDouble value="0" id="0:3737"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3738"><KeyedProperty propertyKey="243" id="0:3739"><KeyFrameDouble value="0" id="0:3740"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="60" name="snow" id="5:549">
+            <KeyedObject objectId="5:511" id="0:3741"><KeyedProperty propertyKey="243" id="0:3742"><KeyFrameDouble value="0" id="0:3743"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:512" id="0:3744"><KeyedProperty propertyKey="243" id="0:3745"><KeyFrameDouble value="0.8" id="0:3746"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:513" id="0:3747"><KeyedProperty propertyKey="243" id="0:3748"><KeyFrameDouble value="0.04" id="0:3749"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:514" id="0:3750"><KeyedProperty propertyKey="243" id="0:3751"><KeyFrameDouble value="0" id="0:3752"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:515" id="0:3753"><KeyedProperty propertyKey="243" id="0:3754"><KeyFrameDouble value="0.8" id="0:3755"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:516" id="0:3756"><KeyedProperty propertyKey="243" id="0:3757"><KeyFrameDouble value="0" id="0:3758"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:517" id="0:3759"><KeyedProperty propertyKey="243" id="0:3760"><KeyFrameDouble value="0" id="0:3761"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="5:518" id="0:3762"><KeyedProperty propertyKey="243" id="0:3763"><KeyFrameDouble value="0" id="0:3764"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ComponentAsset artboardId="5:500" name="Weather Brain" id="0:3765"/>
+</Rive>

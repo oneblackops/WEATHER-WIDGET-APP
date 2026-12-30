@@ -1,0 +1,12 @@
+name: weather-widget
+workspace: 729521  # joshuaegwu16's Space
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+main: "Weather Lab"
+push:
+  projectId: 399059
+  fileId: 1605562
+exclude:
+  - web
+  - docs

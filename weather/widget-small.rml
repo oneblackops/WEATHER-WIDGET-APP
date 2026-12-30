@@ -1,0 +1,52 @@
+<Rive version="1" kind="fragment">
+    <!-- SIZE S: compact square card. Card is 360 x 372; the artboard adds room for shadow and backdrop. -->
+    <Artboard isComponent="true" defaultStateMachineId="5:1002" viewModelId="5:100" viewModelInstanceId="5:101" width="480" height="480" x="0" y="2700" styleId="5:1001" name="Weather Widget S" id="5:1000">
+        <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Widget Style" id="5:1001"/>
+        <Node x="60" y="54" name="Card" id="0:5592">
+            <Node name="Header" id="0:5593">
+                <Text x="28" y="22" width="170" height="86" sizingValue="fixed" name="Temperature" id="0:5594">
+                    <TextStylePaint fontSize="72" letterSpacing="-3" fontAssetId="1:245" name="Style" id="5:1010"><TextStyleAxis tag="2003265652" axisValue="250" name="Weight" id="0:5595"/><TextStyleFeature tag="1953396077" featureValue="1" id="0:5596"/><Fill name="Fill" id="0:5597"><SolidColor colorValue="FF0C0D12" name="Color" id="0:5598"><DataBindContext sourcePathIds="5:100-5:180-5:260" propertyKey="37" id="0:5599"/></SolidColor></Fill></TextStylePaint>
+                    <TextValueRun styleId="5:1010" text="25°" name="Run" id="0:5600"><DataBindContext sourcePathIds="5:100-5:180-5:280" propertyKey="268" id="0:5601"/></TextValueRun>
+                </Text>
+                <Text x="200" y="38" width="136" height="20" sizingValue="fixed" overflowValue="ellipsis" name="City" id="0:5602">
+                    <TextStylePaint fontSize="15" fontAssetId="1:245" name="Style" id="5:1011"><TextStyleAxis tag="2003265652" axisValue="650" name="Weight" id="0:5603"/><Fill name="Fill" id="0:5604"><SolidColor colorValue="FF0C0D12" name="Color" id="0:5605"><DataBindContext sourcePathIds="5:100-5:180-5:260" propertyKey="37" id="0:5606"/></SolidColor></Fill></TextStylePaint>
+                    <TextValueRun styleId="5:1011" text="San Francisco" name="Run" id="0:5607"><DataBindContext sourcePathIds="5:100-5:110" propertyKey="268" id="0:5608"/></TextValueRun>
+                </Text>
+                <Text x="200" y="59" width="136" height="50" sizingValue="fixed" name="Summary" id="0:5609">
+                    <TextStylePaint fontSize="13" lineHeight="17" fontAssetId="1:245" name="Style" id="5:1012"><TextStyleAxis tag="2003265652" axisValue="450" name="Weight" id="0:5610"/><Fill name="Fill" id="0:5611"><SolidColor colorValue="FF7C8089" name="Color" id="0:5612"><DataBindContext sourcePathIds="5:100-5:180-5:261" propertyKey="37" id="0:5613"/></SolidColor></Fill></TextStylePaint>
+                    <TextValueRun styleId="5:1012" text="Rain is expected in the next 1 hour" name="Run" id="0:5614"><DataBindContext sourcePathIds="5:100-5:180-5:288" propertyKey="268" id="0:5615"/></TextValueRun>
+                </Text>
+            </Node>
+            <LayoutComponent width="320" height="80" styleId="5:1021" name="Hours" id="5:1020">
+                <LayoutComponentStyle flexDirectionValue="row" gapHorizontal="1.6" positionTypeValue="absolute" positionLeft="20" positionLeftUnitsValue="points" positionTop="276" positionTopUnitsValue="points" name="Hours Style" id="5:1021"/>
+                <ArtboardComponentList name="Hourly List" id="5:1022"><DataBindContext sourcePathIds="5:100-5:170" propertyKey="800" id="0:5616"/><ArtboardListMapRule artboardId="5:900" viewModelId="5:400" id="0:5617"/></ArtboardComponentList>
+            </LayoutComponent>
+            <Node name="Scene" id="0:5618">
+                <ScriptedDrawable scriptAssetId="5:4" name="Particles Front" id="0:5619">
+                    <ScriptInputNumber propertyValue="1" name="plane" id="0:5620"/><ScriptInputNumber propertyValue="360" name="width" id="0:5621"/><ScriptInputNumber propertyValue="372" name="height" id="0:5622"/>
+                    <ScriptInputNumber propertyValue="180" name="emitterX" id="0:5623"/><ScriptInputNumber propertyValue="216" name="emitterY" id="0:5624"/><ScriptInputNumber propertyValue="140" name="emitterW" id="0:5625"/><ScriptInputNumber propertyValue="280" name="floorY" id="0:5626"/>
+                    <ScriptInputNumber propertyValue="0.9" name="size" id="0:5627"/><ScriptInputNumber propertyValue="0.8" name="density" id="0:5628"/><ScriptInputArtboard artboardId="5:800" name="sprites" id="0:5629"/>
+                </ScriptedDrawable>
+                <Node x="80" y="72" scaleX="0.54" scaleY="0.54" name="Hero Place" id="0:5630"><NestedArtboard artboardId="5:600" name="Hero" id="0:5631"><NestedStateMachine animationId="5:602" id="0:5632"/></NestedArtboard></Node>
+                <ScriptedDrawable scriptAssetId="5:4" name="Particles Back" id="0:5633">
+                    <ScriptInputNumber propertyValue="0" name="plane" id="0:5634"/><ScriptInputNumber propertyValue="360" name="width" id="0:5635"/><ScriptInputNumber propertyValue="372" name="height" id="0:5636"/>
+                    <ScriptInputNumber propertyValue="180" name="emitterX" id="0:5637"/><ScriptInputNumber propertyValue="208" name="emitterY" id="0:5638"/><ScriptInputNumber propertyValue="140" name="emitterW" id="0:5639"/><ScriptInputNumber propertyValue="280" name="floorY" id="0:5640"/>
+                    <ScriptInputNumber propertyValue="0.9" name="size" id="0:5641"/><ScriptInputNumber propertyValue="0.8" name="density" id="0:5642"/><ScriptInputArtboard artboardId="5:800" name="sprites" id="0:5643"/>
+                </ScriptedDrawable>
+                <Shape x="180" y="40" opacity="0.55" name="Specular" id="0:5644"><DataBindContext sourcePathIds="5:100-5:180-5:236" propertyKey="13" converterId="5:74" id="0:5645"/><DataBindContext sourcePathIds="5:100-5:180-5:237" propertyKey="14" converterId="5:77" id="0:5646"/><Ellipse width="230" height="120" name="Path" id="0:5647"/><Fill fillRule="clockwise" name="Fill" id="0:5648"><SolidColor colorValue="40FFFFFF" name="Color" id="0:5649"><DataBindContext sourcePathIds="5:100-5:180-5:264" propertyKey="37" id="0:5650"/></SolidColor><Feather strength="110" name="Feather" id="0:5651"/></Fill></Shape>
+                <ClippingShape sourceId="5:1005" name="In Card" id="0:5652"/>
+            </Node>
+            <Shape x="180" y="186" name="Glass" id="5:1005">
+                <Rectangle width="360" height="372" cornerRadiusTL="46" name="Path" id="0:5653"/>
+                <Fill name="Body" id="0:5654"><LinearGradient startX="-120" startY="-186" endX="120" endY="186" name="Gradient" id="0:5655"><GradientStop colorValue="9EFFFFFF" position="0" id="0:5656"><DataBindContext sourcePathIds="5:100-5:180-5:262" propertyKey="38" id="0:5657"/></GradientStop><GradientStop colorValue="73EFF2F7" position="1" id="0:5658"><DataBindContext sourcePathIds="5:100-5:180-5:263" propertyKey="38" id="0:5659"/></GradientStop></LinearGradient></Fill>
+                <Fill fillRule="clockwise" name="Inner Light" id="0:5660"><SolidColor colorValue="F2FFFFFF" name="Color" id="0:5661"><DataBindContext sourcePathIds="5:100-5:180-5:264" propertyKey="37" id="0:5662"/></SolidColor><Feather strength="22" inner="true" offsetX="2" offsetY="4" spaceValue="local" name="Feather" id="0:5663"/></Fill>
+                <Stroke thickness="1.2" name="Rim" id="0:5664"><LinearGradient startX="-150" startY="-186" endX="150" endY="186" name="Gradient" id="0:5665"><GradientStop colorValue="F2FFFFFF" position="0" id="0:5666"><DataBindContext sourcePathIds="5:100-5:180-5:264" propertyKey="38" id="0:5667"/></GradientStop><GradientStop colorValue="1FFFFFFF" position="0.5" id="0:5668"><DataBindContext sourcePathIds="5:100-5:180-5:265" propertyKey="38" id="0:5669"/></GradientStop><GradientStop colorValue="F2FFFFFF" position="1" id="0:5670"><DataBindContext sourcePathIds="5:100-5:180-5:264" propertyKey="38" id="0:5671"/></GradientStop></LinearGradient></Stroke>
+            </Shape>
+            <Shape x="180" y="204" name="Shadow" id="0:5672"><Rectangle width="332" height="352" cornerRadiusTL="46" name="Path" id="0:5673"/><Fill fillRule="clockwise" name="Fill" id="0:5674"><SolidColor colorValue="24101828" name="Color" id="0:5675"/><Feather strength="56" name="Feather" id="0:5676"/></Fill></Shape>
+        </Node>
+        <Node x="-10" y="-10" scaleX="0.5" scaleY="0.5" name="Backdrop" id="0:5677"><DataBindContext sourcePathIds="5:100-5:180-5:245" propertyKey="18" id="0:5678"/><NestedArtboard artboardId="5:810" name="Ambient" id="0:5679"><NestedStateMachine animationId="5:812" id="0:5680"/></NestedArtboard></Node>
+        <Node name="Brain Place" id="0:5681"><NestedArtboard artboardId="5:500" name="Brain" id="0:5682"><NestedStateMachine animationId="5:520" id="0:5683"/></NestedArtboard></Node>
+        <StateMachine name="State Machine 1" id="5:1002"><StateMachineLayer name="Layer 1" id="0:5684"><AnyState x="400" y="-120" id="0:5685"/><ExitState x="560" y="-120" id="0:5686"/><EntryState x="0" y="0" id="0:5687"/></StateMachineLayer></StateMachine>
+    </Artboard>
+    <ComponentAsset artboardId="5:1000" exportFlags="1" name="Weather Widget S" id="0:5688"/>
+</Rive>
