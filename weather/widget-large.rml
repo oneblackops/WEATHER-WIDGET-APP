@@ -50,6 +50,7 @@
                     <ScriptInputNumber propertyValue="1" name="plane" id="0:5371"/><ScriptInputNumber propertyValue="476" name="width" id="0:5372"/><ScriptInputNumber propertyValue="194" name="height" id="0:5373"/>
                     <ScriptInputNumber propertyValue="84" name="emitterX" id="0:5374"/><ScriptInputNumber propertyValue="78" name="emitterY" id="0:5375"/><ScriptInputNumber propertyValue="94" name="emitterW" id="0:5376"/><ScriptInputNumber propertyValue="124" name="floorY" id="0:5377"/>
                     <ScriptInputNumber propertyValue="0.75" name="size" id="0:5378"/><ScriptInputNumber propertyValue="0.75" name="density" id="0:5379"/><ScriptInputArtboard artboardId="5:800" name="sprites" id="0:5380"/>
+                    <ScriptInputNumber propertyValue="-20" name="trackX" id="0:66529"/><ScriptInputNumber propertyValue="-20" name="trackY" id="0:66530"/><ScriptInputNumber propertyValue="516" name="trackW" id="0:66531"/><ScriptInputNumber propertyValue="458" name="trackH" id="0:66532"/>
                 </ScriptedDrawable>
                 <Node x="12" y="-14" scaleX="0.37" scaleY="0.37" name="Hero Place" id="0:5381"><NestedArtboard artboardId="5:600" name="Hero" id="0:5382"><NestedStateMachine animationId="5:602" id="0:5383"/></NestedArtboard></Node>
                 <ScriptedDrawable scriptAssetId="5:4" name="Particles Back" id="0:5384">

@@ -15,6 +15,8 @@ type Ribbon = { age: number, life: number, x: number, y: number, len: number, se
 type FX = {
     plane: Input<number>, width: Input<number>, height: Input<number>,
     emitterX: Input<number>, emitterY: Input<number>, emitterW: Input<number>, floorY: Input<number>,
+    -- The area the pointer is tracked over, when it is larger than the particle area (0 = same).
+    trackX: Input<number>, trackY: Input<number>, trackW: Input<number>, trackH: Input<number>,
     size: Input<number>, density: Input<number>, sprites: Input<Artboard<nil>>,
     ready: boolean, t: number, n: { [string]: Property<number> }, c: { [string]: Property<number> },
     spr: Artboard<nil>?, dropPath: Path?, flakePath: Path?, dot: Path,
@@ -406,9 +408,13 @@ local function aim(self: FX, p: Vector)
     if self.plane < 0.5 or not self.ready then return end
     self.over = inside(self, p)
     self.mx, self.my = p.x, p.y
+    local w = if self.trackW > 0 then self.trackW else self.width
+    local h = if self.trackH > 0 then self.trackH else self.height
+    local ux, uy = (p.x - self.trackX) / w, (p.y - self.trackY) / h
+    local on = ux >= 0 and ux <= 1 and uy >= 0 and uy <= 1
     local tx, ty = self.n.ptrX, self.n.ptrY
-    if tx then tx.value = if self.over then clamp(p.x / self.width * 2 - 1, -1, 1) else 0 end
-    if ty then ty.value = if self.over then clamp(p.y / self.height * 2 - 1, -1, 1) else 0 end
+    if tx then tx.value = if on then ux * 2 - 1 else 0 end
+    if ty then ty.value = if on then uy * 2 - 1 else 0 end
 end
 function pointerMove(self: FX, event: PointerEvent) aim(self, event.position) end
 function pointerDown(self: FX, event: PointerEvent)
@@ -427,12 +433,12 @@ function pointerUp(self: FX, event: PointerEvent)
     end
 end
 function pointerExit(self: FX, event: PointerEvent)
-    aim(self, Vector.xy(-1, -1))
+    aim(self, Vector.xy(-9999, -9999))
 end
 
 return function(): Node<FX>
     return {
-        plane = 1, width = 360, height = 372, emitterX = 180, emitterY = 225, emitterW = 150, floorY = 285, size = 1, density = 1,
+        plane = 1, width = 360, height = 372, emitterX = 180, emitterY = 225, emitterW = 150, floorY = 285, trackX = 0, trackY = 0, trackW = 0, trackH = 0, size = 1, density = 1,
         sprites = late(), ready = false, t = 0, n = {}, c = {}, spr = nil, dropPath = nil, flakePath = nil, dot = Path.new(),
         drops = {}, flakes = {}, splashes = {}, stars = {}, ribbons = {}, nextSplash = 0,
         dropPaths = {}, flakePaths = {}, splashPath = Path.new(), haloPath = Path.new(), starPaths = {}, bandPath = Path.new(),
